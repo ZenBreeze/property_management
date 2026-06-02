@@ -934,11 +934,7 @@
             for (var i = 0; i < values.length; i++) {
                 var td = document.createElement('td');
                 if (classes && classes[i]) td.className = classes[i];
-                if (values[i] !== null && typeof values[i] === 'object' && values[i].tag) {
-                    td.appendChild(values[i]);
-                } else {
-                    td.textContent = String(values[i]);
-                }
+                td.textContent = String(values[i]);
                 row.appendChild(td);
             }
         }
@@ -1133,8 +1129,7 @@
                 tr.className = diff >= 0 ? 'profit-row' : 'loss-row';
                 var diffCls = diff >= 0 ? 'profit' : 'loss';
                 var sign = diff >= 0 ? '+' : '';
-                appendCells(tr, [rate + '%', formatCurrency(propInc), formatCurrency(fixedIncome), formatCurrency(total), { tag: 'span' }], [null, null, null, null, diffCls]);
-                tr.lastChild.textContent = sign + formatCurrency(diff);
+                appendCells(tr, [rate + '%', formatCurrency(propInc), formatCurrency(fixedIncome), formatCurrency(total), sign + formatCurrency(diff)], [null, null, null, null, diffCls]);
                 paymentTable.appendChild(tr);
             });
 
@@ -1151,8 +1146,7 @@
                 tr.className = diff >= 0 ? 'profit-row' : 'loss-row';
                 var diffCls = diff >= 0 ? 'profit' : 'loss';
                 var sign = diff >= 0 ? '+' : '';
-                appendCells(tr, [fee.toFixed(1) + '元', formatCurrency(propInc), formatCurrency(fixedIncome), formatCurrency(total), { tag: 'span' }], [null, null, null, null, diffCls]);
-                tr.lastChild.textContent = sign + formatCurrency(diff);
+                appendCells(tr, [fee.toFixed(1) + '元', formatCurrency(propInc), formatCurrency(fixedIncome), formatCurrency(total), sign + formatCurrency(diff)], [null, null, null, null, diffCls]);
                 feeTable.appendChild(tr);
             });
         }
