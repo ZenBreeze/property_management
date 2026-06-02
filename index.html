@@ -219,13 +219,11 @@
         }
         .sensitivity-note strong { color: #00d4ff; }
 
-        /* 表格容器：小屏可横向滚动 */
         .table-wrap {
             overflow-x: auto;
             -webkit-overflow-scrolling: touch;
         }
 
-        /* 移动端适配 */
         @media (max-width: 600px) {
             .container { padding: 15px 10px; }
             h1 { font-size: 1.4em; }
@@ -265,80 +263,78 @@
         <h1>物业盈亏分析</h1>
         <p class="subtitle">点击数值即可编辑，自动重新计算</p>
 
-        <!-- 基础信息 -->
         <div class="card">
             <div class="card-title"><span class="icon">📊</span> 小区基础数据</div>
             <div class="row">
-                <span class="row-label">总户数</span>
-                <span class="row-value" data-id="households" data-type="int">1784<span class="row-unit">户</span></span>
+                <span class="row-label">总户数（4地块合计）</span>
+                <span class="row-value" data-id="households" data-type="int" data-readonly="1">1,784<span class="row-unit">户</span></span>
             </div>
             <div class="row">
                 <span class="row-label">总建筑面积</span>
                 <span class="row-value" data-id="totalArea" data-type="int">189,396<span class="row-unit">㎡</span></span>
             </div>
             <div class="row">
-                <span class="row-label">电梯数量</span>
+                <span class="row-label">电梯数量（4个地块合计）</span>
                 <span class="row-value" data-id="elevatorCount" data-type="int">118<span class="row-unit">部</span></span>
             </div>
             <div class="row">
-                <span class="row-label">车位数量</span>
-                <span class="row-value" data-id="parkingSpaces" data-type="int">350<span class="row-unit">个</span></span>
+                <span class="row-label">入住率</span>
+                <span class="row-value" data-id="occupancyRate" data-type="float">50<span class="row-unit">%</span></span>
             </div>
         </div>
 
-        <!-- 收入参数 -->
         <div class="card">
             <div class="card-title"><span class="icon">💰</span> 收入参数</div>
+            <div class="info">物业费按"已入住 / 未入住"两种单价分开计算；入住面积 = 总面积 × 入住率。</div>
             <div class="table-wrap"><table class="sensitivity-table">
                 <thead>
                     <tr>
                         <th>参数</th>
                         <th>数值</th>
-                        <th>缴费率</th>
-                        <th>计算公式</th>
+                        <th>说明</th>
                         <th style="text-align:right;">年度收入</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td>物业费</td>
-                        <td><span class="row-value" data-id="currentFee" data-type="float">2.9<span class="row-unit">元/㎡/月</span></span></td>
-                        <td><span class="row-value" data-id="paymentRate" data-type="float">50<span class="row-unit">%</span></span></td>
-                        <td style="color:#888;">单价 × 面积 × 12月 × 缴费率</td>
-                        <td id="incomePropertyFee" style="text-align:right;font-weight:600;color:#00d4ff;">-</td>
+                        <td>已入住物业费</td>
+                        <td><span class="row-value" data-id="occupiedFee" data-type="float">2.9<span class="row-unit">元/㎡/月</span></span></td>
+                        <td style="color:#888;">入住面积 × 2.9 × 12 × 缴费率</td>
+                        <td id="incomeOccupiedFee" style="text-align:right;font-weight:600;color:#00d4ff;">-</td>
                     </tr>
                     <tr>
-                        <td>车库管理费</td>
-                        <td><span class="row-value" data-id="parkingManagementFee" data-type="float">80<span class="row-unit">元/位/月</span></span></td>
-                        <td><span class="row-value" data-id="parkingMgmtUsage" data-type="float">0<span class="row-unit">%</span></span></td>
-                        <td style="color:#888;">业主自有车位</td>
-                        <td id="incomeParkingMgmt" style="text-align:right;font-weight:600;color:#00d4ff;">-</td>
+                        <td>未入住物业费</td>
+                        <td><span class="row-value" data-id="vacantFee" data-type="float">2.5<span class="row-unit">元/㎡/月</span></span></td>
+                        <td style="color:#888;">空置面积 × 2.5 × 12 × 缴费率</td>
+                        <td id="incomeVacantFee" style="text-align:right;font-weight:600;color:#00d4ff;">-</td>
                     </tr>
                     <tr>
-                        <td>车库租赁费</td>
-                        <td><span class="row-value" data-id="parkingLeaseFee" data-type="float">300<span class="row-unit">元/位/月</span></span></td>
-                        <td><span class="row-value" data-id="parkingLeaseUsage" data-type="float">0<span class="row-unit">%</span></span></td>
-                        <td style="color:#888;">物业或代租</td>
-                        <td id="incomeParkingLease" style="text-align:right;font-weight:600;color:#00d4ff;">-</td>
+                        <td>物业费缴费率</td>
+                        <td><span class="row-value" data-id="paymentRate" data-type="float">80<span class="row-unit">%</span></span></td>
+                        <td style="color:#888;">已缴户数 / 总户数</td>
+                        <td id="incomePaymentRate" style="text-align:right;font-weight:600;color:#00d4ff;">-</td>
+                    </tr>
+                    <tr>
+                        <td>车位费（已购80/未购50）</td>
+                        <td style="color:#888;">见下方"车位费明细"</td>
+                        <td style="color:#888;">已购业主管理费 + 未购业主清洁照明费</td>
+                        <td id="incomeParkingFee" style="text-align:right;font-weight:600;color:#00d4ff;">-</td>
                     </tr>
                     <tr>
                         <td>广告收入</td>
-                        <td><span class="row-value" data-id="advertisingIncome" data-type="int">120000<span class="row-unit">元/年</span></span></td>
-                        <td></td>
-                        <td style="color:#888;">10,000元/月 × 12月</td>
+                        <td><span class="row-value" data-id="advertisingIncome" data-type="int">120,000<span class="row-unit">元/年</span></span></td>
+                        <td style="color:#888;">固定年收入</td>
                         <td id="incomeAdvertising" style="text-align:right;font-weight:600;color:#00d4ff;">-</td>
                     </tr>
                     <tr>
                         <td>快递柜收入</td>
-                        <td><span class="row-value" data-id="lockerIncome" data-type="int">18000<span class="row-unit">元/年</span></span></td>
-                        <td></td>
-                        <td style="color:#888;">1,500元/月 × 12月</td>
+                        <td><span class="row-value" data-id="lockerIncome" data-type="int">18,000<span class="row-unit">元/年</span></span></td>
+                        <td style="color:#888;">固定年收入</td>
                         <td id="incomeLocker" style="text-align:right;font-weight:600;color:#00d4ff;">-</td>
                     </tr>
                     <tr>
                         <td>其他年收入</td>
                         <td><span class="row-value" data-id="otherIncome" data-type="int">0<span class="row-unit">元/年</span></span></td>
-                        <td></td>
                         <td style="color:#888;"></td>
                         <td id="incomeOther" style="text-align:right;font-weight:600;color:#00d4ff;">-</td>
                     </tr>
@@ -352,152 +348,313 @@
             </div>
         </div>
 
-        <!-- 人力成本 -->
         <div class="card">
-            <div class="card-title"><span class="icon">👷</span> 人力成本</div>
-            <div style="color:#888;font-size:0.85em;margin-bottom:10px;">注：以下工资均为税前工资，年度成本 = 人数 × 月薪 × 社保系数 × 12（管理岗已含社保，不再乘社保系数）</div>
+            <div class="card-title"><span class="icon">🚗</span> 车位费明细（按地块）</div>
+            <div class="info">每个地块输入"户数"和"购买车位业主占比"，系统按"已购户数 × 管理费(80) + 未购户数 × 清洁照明费(50) × 12月"计算。假设每户对应1个车位。</div>
             <div class="table-wrap"><table class="sensitivity-table">
                 <thead>
                     <tr>
-                        <th>职位</th>
+                        <th>地块</th>
+                        <th>户数</th>
+                        <th>购车位占比</th>
+                        <th>已购(80元)</th>
+                        <th>未购(50元)</th>
+                        <th style="text-align:right;">年度车位费</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1号地</td>
+                        <td><span class="row-value" data-id="households1" data-type="int">443<span class="row-unit">户</span></span></td>
+                        <td><span class="row-value" data-id="buyRatio1" data-type="float">50<span class="row-unit">%</span></span></td>
+                        <td id="parkBought1" style="color:#888;">-</td>
+                        <td id="parkUnbought1" style="color:#888;">-</td>
+                        <td id="parkIncome1" style="text-align:right;font-weight:600;color:#00d4ff;">-</td>
+                    </tr>
+                    <tr>
+                        <td>2号地</td>
+                        <td><span class="row-value" data-id="households2" data-type="int">213<span class="row-unit">户</span></span></td>
+                        <td><span class="row-value" data-id="buyRatio2" data-type="float">50<span class="row-unit">%</span></span></td>
+                        <td id="parkBought2" style="color:#888;">-</td>
+                        <td id="parkUnbought2" style="color:#888;">-</td>
+                        <td id="parkIncome2" style="text-align:right;font-weight:600;color:#00d4ff;">-</td>
+                    </tr>
+                    <tr>
+                        <td>3号地</td>
+                        <td><span class="row-value" data-id="households3" data-type="int">600<span class="row-unit">户</span></span></td>
+                        <td><span class="row-value" data-id="buyRatio3" data-type="float">50<span class="row-unit">%</span></span></td>
+                        <td id="parkBought3" style="color:#888;">-</td>
+                        <td id="parkUnbought3" style="color:#888;">-</td>
+                        <td id="parkIncome3" style="text-align:right;font-weight:600;color:#00d4ff;">-</td>
+                    </tr>
+                    <tr>
+                        <td>4号地</td>
+                        <td><span class="row-value" data-id="households4" data-type="int">528<span class="row-unit">户</span></span></td>
+                        <td><span class="row-value" data-id="buyRatio4" data-type="float">50<span class="row-unit">%</span></span></td>
+                        <td id="parkBought4" style="color:#888;">-</td>
+                        <td id="parkUnbought4" style="color:#888;">-</td>
+                        <td id="parkIncome4" style="text-align:right;font-weight:600;color:#00d4ff;">-</td>
+                    </tr>
+                    <tr style="background:rgba(0,212,255,0.1);font-weight:600;">
+                        <td colspan="5" style="color:#00d4ff;">车位费合计</td>
+                        <td id="parkIncomeTotal" style="text-align:right;color:#00d4ff;font-size:1.1em;">-</td>
+                    </tr>
+                </tbody>
+            </table></div>
+            <div style="margin-top:15px;display:flex;align-items:center;flex-wrap:wrap;gap:16px;">
+                <span><span class="row-label" style="margin-right:8px;">已购车位管理费</span><span class="row-value" data-id="parkingMgmtFee" data-type="int">80<span class="row-unit">元/月</span></span></span>
+                <span><span class="row-label" style="margin-right:8px;">未购车位清洁照明费</span><span class="row-value" data-id="parkingCleanFee" data-type="int">50<span class="row-unit">元/月</span></span></span>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span class="icon">👷</span> 人力成本</div>
+            <div class="info">保安/保洁为外包模式（外包单价已含服务费、社保等一切成本，到手工资由外包公司发放）；维修/物业经理/管家为公司自聘，需另乘社保系数。</div>
+
+            <div class="section-title">外包人员（单价已含服务费）</div>
+            <div class="table-wrap"><table class="sensitivity-table">
+                <thead>
+                    <tr>
+                        <th>岗位</th>
                         <th>人数</th>
-                        <th>月薪/日薪</th>
-                        <th>备注</th>
+                        <th>外包单价</th>
                         <th>年度成本</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td>管理岗</td>
-                        <td><span class="row-value" data-id="executiveStaff" data-type="int">2<span class="row-unit">人</span></span></td>
-                        <td><span class="row-value" data-id="executiveSalary" data-type="int">13,500<span class="row-unit">元/月</span></span></td>
-                        <td>工资9,000+社保4,500（已含社保）</td>
-                        <td id="costExecutive" style="text-align:right;font-weight:600;color:#ff8800;">-</td>
+                        <td>保安（普通）</td>
+                        <td><span class="row-value" data-id="securityStaff" data-type="int">30<span class="row-unit">人</span></span></td>
+                        <td><span class="row-value" data-id="securityOutsourceFee" data-type="int">5,000<span class="row-unit">元/月</span></span></td>
+                        <td id="costSecurity" style="text-align:right;font-weight:600;color:#ff8800;">-</td>
                     </tr>
                     <tr>
-                        <td>客服（管家）</td>
-                        <td><span class="row-value" data-id="butlerStaff" data-type="int">4<span class="row-unit">人</span></span></td>
-                        <td><span class="row-value" data-id="butlerSalary" data-type="int">5,200<span class="row-unit">元/月</span></span></td>
-                        <td></td>
-                        <td id="costButler" style="text-align:right;font-weight:600;color:#ff8800;">-</td>
-                    </tr>
-                    <tr>
-                        <td>保安（长期工）</td>
-                        <td><span class="row-value" data-id="securityLongTerm" data-type="int">13<span class="row-unit">人</span></span></td>
-                        <td><span class="row-value" data-id="securityLongTermSalary" data-type="int">4,500<span class="row-unit">元/月</span></span></td>
-                        <td></td>
-                        <td id="costSecurityLongTerm" style="text-align:right;font-weight:600;color:#ff8800;">-</td>
-                    </tr>
-                    <tr>
-                        <td>保安（临时工）</td>
-                        <td><span class="row-value" data-id="securityTemp" data-type="int">4<span class="row-unit">人</span></span></td>
-                        <td><span class="row-value" data-id="securityTempDaily" data-type="int">130<span class="row-unit">元/天</span></span></td>
-                        <td>工作<span class="row-value" data-id="tempWorkDays" data-type="int">26<span class="row-unit">天/月</span></span></td>
-                        <td id="costSecurityTemp" style="text-align:right;font-weight:600;color:#ff8800;">-</td>
+                        <td>保安领班</td>
+                        <td><span class="row-value" data-id="securityLeader" data-type="int">2<span class="row-unit">人</span></span></td>
+                        <td><span class="row-value" data-id="securityLeaderFee" data-type="int">6,000<span class="row-unit">元/月</span></span></td>
+                        <td id="costSecurityLeader" style="text-align:right;font-weight:600;color:#ff8800;">-</td>
                     </tr>
                     <tr>
                         <td>保洁</td>
-                        <td><span class="row-value" data-id="cleaningStaff" data-type="int">25<span class="row-unit">人</span></span></td>
-                        <td><span class="row-value" data-id="cleaningGrossSalary" data-type="int">2,472<span class="row-unit">元/月</span></span></td>
-                        <td></td>
+                        <td><span class="row-value" data-id="cleaningStaff" data-type="int">30<span class="row-unit">人</span></span></td>
+                        <td><span class="row-value" data-id="cleaningOutsourceFee" data-type="int">3,000<span class="row-unit">元/月</span></span></td>
                         <td id="costCleaning" style="text-align:right;font-weight:600;color:#ff8800;">-</td>
                     </tr>
-                    <tr>
-                        <td>维修</td>
-                        <td><span class="row-value" data-id="maintenanceStaff" data-type="int">6<span class="row-unit">人</span></span></td>
-                        <td><span class="row-value" data-id="maintenanceSalary" data-type="int">6,000<span class="row-unit">元/月</span></span></td>
-                        <td>含值班加班</td>
-                        <td id="costMaintenance" style="text-align:right;font-weight:600;color:#ff8800;">-</td>
-                    </tr>
-                    <tr>
-                        <td>绿化</td>
-                        <td><span class="row-value" data-id="greenStaff" data-type="int">4<span class="row-unit">人</span></span></td>
-                        <td><span class="row-value" data-id="greenSalary" data-type="int">4,000<span class="row-unit">元/月</span></span></td>
-                        <td></td>
-                        <td id="costGreen" style="text-align:right;font-weight:600;color:#ff8800;">-</td>
-                    </tr>
                     <tr style="background:rgba(0,212,255,0.1);font-weight:600;">
-                        <td colspan="4" style="color:#00d4ff;">合计</td>
-                        <td id="costLaborTotal" style="text-align:right;color:#00d4ff;font-size:1.1em;">-</td>
+                        <td colspan="3" style="color:#00d4ff;">外包人员小计</td>
+                        <td id="costOutsourceTotal" style="text-align:right;color:#00d4ff;font-size:1.1em;">-</td>
                     </tr>
                 </tbody>
             </table></div>
-            <div style="margin-top:15px;">
-                <span class="row-label" style="display:inline;margin-right:10px;">社保系数</span>
+
+            <div class="section-title">自有人员（公司直接招聘）</div>
+            <div class="table-wrap"><table class="sensitivity-table">
+                <thead>
+                    <tr>
+                        <th>岗位</th>
+                        <th>人数</th>
+                        <th>月薪</th>
+                        <th>说明</th>
+                        <th>年度成本</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>维修人员</td>
+                        <td><span class="row-value" data-id="maintenanceStaff" data-type="int">6<span class="row-unit">人</span></span></td>
+                        <td><span class="row-value" data-id="maintenanceSalary" data-type="int">6,000<span class="row-unit">元/月</span></span></td>
+                        <td style="color:#888;">含值班加班</td>
+                        <td id="costMaintenance" style="text-align:right;font-weight:600;color:#ff8800;">-</td>
+                    </tr>
+                    <tr>
+                        <td>物业经理</td>
+                        <td><span class="row-value" data-id="managerStaff" data-type="int">1<span class="row-unit">人</span></span></td>
+                        <td><span class="row-value" data-id="managerSalary" data-type="int">13,500<span class="row-unit">元/月</span></span></td>
+                        <td style="color:#888;">已含社保</td>
+                        <td id="costManager" style="text-align:right;font-weight:600;color:#ff8800;">-</td>
+                    </tr>
+                    <tr>
+                        <td>管家</td>
+                        <td><span class="row-value" data-id="butlerStaff" data-type="int">4<span class="row-unit">人</span></span></td>
+                        <td><span class="row-value" data-id="butlerSalary" data-type="int">5,200<span class="row-unit">元/月</span></span></td>
+                        <td style="color:#888;">4个地块各1人</td>
+                        <td id="costButler" style="text-align:right;font-weight:600;color:#ff8800;">-</td>
+                    </tr>
+                    <tr style="background:rgba(0,212,255,0.1);font-weight:600;">
+                        <td colspan="4" style="color:#00d4ff;">自有人员小计</td>
+                        <td id="costInhouseTotal" style="text-align:right;color:#00d4ff;font-size:1.1em;">-</td>
+                    </tr>
+                </tbody>
+            </table></div>
+
+            <div style="margin-top:15px;display:flex;align-items:center;flex-wrap:wrap;gap:10px;">
+                <span class="row-label" style="flex:0 0 auto;">社保系数</span>
                 <span class="row-value" data-id="socialFactor" data-type="float">1.30<span class="row-unit">倍</span></span>
-                <span style="color:#888;font-size:0.85em;margin-left:20px;">（企业缴纳社保公积金比例，管理岗已含社保不适用）</span>
+                <span style="color:#888;font-size:0.85em;">（企业缴纳社保公积金比例，物业经理已含社保不适用）</span>
             </div>
         </div>
 
-        <!-- 设备及运营成本 -->
         <div class="card">
-            <div class="card-title"><span class="icon">🔧</span> 设备及运营成本</div>
+            <div class="card-title"><span class="icon">🌳</span> 绿化与外包服务</div>
+            <div class="table-wrap"><table class="sensitivity-table">
+                <thead>
+                    <tr>
+                        <th>项目</th>
+                        <th>单价/参数</th>
+                        <th>计算公式</th>
+                        <th style="text-align:right;">年度成本</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>绿化公摊</td>
+                        <td><span class="row-value" data-id="greenAreaUnitCost" data-type="float">5.26<span class="row-unit">元/㎡</span></span></td>
+                        <td style="color:#888;">绿化公摊面积 × 单价 ≈ 25.6W/年</td>
+                        <td id="costGreenArea" style="text-align:right;font-weight:600;color:#ff8800;">-</td>
+                    </tr>
+                    <tr>
+                        <td>乔木补栽</td>
+                        <td><span class="row-value" data-id="greenTreeReplacement" data-type="int">60,000<span class="row-unit">元/年</span></span></td>
+                        <td style="color:#888;">固定年度</td>
+                        <td id="costGreenTree" style="text-align:right;font-weight:600;color:#ff8800;">-</td>
+                    </tr>
+                    <tr>
+                        <td>保活物料</td>
+                        <td><span class="row-value" data-id="greenMaterial" data-type="int">3,000<span class="row-unit">元/年</span></span></td>
+                        <td style="color:#888;">如黑皮筋、支架等</td>
+                        <td id="costGreenMaterial" style="text-align:right;font-weight:600;color:#ff8800;">-</td>
+                    </tr>
+                    <tr>
+                        <td>小区福利活动</td>
+                        <td><span class="row-value" data-id="activityCost" data-type="int">50,000<span class="row-unit">元/年</span></span></td>
+                        <td style="color:#888;">节日气氛、中秋礼品等</td>
+                        <td id="costActivity" style="text-align:right;font-weight:600;color:#ff8800;">-</td>
+                    </tr>
+                    <tr>
+                        <td>四害消杀</td>
+                        <td><span class="row-value" data-id="pestControl" data-type="int">15,000<span class="row-unit">元/年</span></span></td>
+                        <td style="color:#888;">年度外包</td>
+                        <td id="costPestControl" style="text-align:right;font-weight:600;color:#ff8800;">-</td>
+                    </tr>
+                    <tr>
+                        <td>烟雾清洗</td>
+                        <td><span class="row-value" data-id="smokeCleaning" data-type="int">3,000<span class="row-unit">元/年</span></span></td>
+                        <td style="color:#888;">年度外包</td>
+                        <td id="costSmokeCleaning" style="text-align:right;font-weight:600;color:#ff8800;">-</td>
+                    </tr>
+                    <tr>
+                        <td>垃圾清运</td>
+                        <td><span class="row-value" data-id="garbageRemoval" data-type="int">7,200<span class="row-unit">元/年</span></span></td>
+                        <td style="color:#888;">582元/车 × 12车（1-3期10车）</td>
+                        <td id="costGarbageRemoval" style="text-align:right;font-weight:600;color:#ff8800;">-</td>
+                    </tr>
+                    <tr style="background:rgba(0,212,255,0.1);font-weight:600;">
+                        <td colspan="3" style="color:#00d4ff;">绿化与外包服务小计</td>
+                        <td id="costGreenServiceTotal" style="text-align:right;color:#00d4ff;font-size:1.1em;">-</td>
+                    </tr>
+                </tbody>
+            </table></div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span class="icon">🔧</span> 设备及能耗成本</div>
             <div class="table-wrap"><table class="sensitivity-table">
                 <thead>
                     <tr>
                         <th>费用项目</th>
                         <th>单价</th>
                         <th>计算公式</th>
-                        <th>年度成本</th>
+                        <th style="text-align:right;">年度成本</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td>电梯维保</td>
-                        <td><span class="row-value" data-id="elevatorMaintenance" data-type="int">450<span class="row-unit">元/部/月</span></span></td>
-                        <td style="color:#888;">118部 × 450元 × 12月</td>
+                        <td>电梯维修</td>
+                        <td><span class="row-value" data-id="elevatorMaintenancePerUnit" data-type="int">800<span class="row-unit">元/台/年</span></span></td>
+                        <td style="color:#888;">118台 × 800元</td>
                         <td id="costElevatorMaintenance" style="text-align:right;font-weight:600;color:#ff8800;">-</td>
                     </tr>
                     <tr>
-                        <td>电梯电费</td>
-                        <td><span class="row-value" data-id="elevatorPower" data-type="int">400<span class="row-unit">元/部/月</span></span></td>
-                        <td style="color:#888;">118部 × 400元 × 12月</td>
-                        <td id="costElevatorPower" style="text-align:right;font-weight:600;color:#ff8800;">-</td>
-                    </tr>
-                    <tr>
-                        <td>消防维护</td>
-                        <td><span class="row-value" data-id="fireMaintenance" data-type="float">1.2<span class="row-unit">元/㎡/年</span></span></td>
-                        <td style="color:#888;">189,396㎡ × 1.2元</td>
+                        <td>消防维保</td>
+                        <td><span class="row-value" data-id="fireMaintenancePerArea" data-type="float">0.20<span class="row-unit">元/㎡/年</span></span></td>
+                        <td style="color:#888;">28.9万㎡ × 0.2元</td>
                         <td id="costFireMaintenance" style="text-align:right;font-weight:600;color:#ff8800;">-</td>
                     </tr>
                     <tr>
-                        <td>公共电费</td>
-                        <td><span class="row-value" data-id="publicPower" data-type="float">1.5<span class="row-unit">元/㎡/年</span></span></td>
-                        <td style="color:#888;">189,396㎡ × 1.5元</td>
-                        <td id="costPublicPower" style="text-align:right;font-weight:600;color:#ff8800;">-</td>
+                        <td>消防维修</td>
+                        <td><span class="row-value" data-id="fireRepairPerArea" data-type="float">0.014<span class="row-unit">元/㎡/年</span></span></td>
+                        <td style="color:#888;">28.9万㎡ × 0.014元 ≈ 0.4W</td>
+                        <td id="costFireRepair" style="text-align:right;font-weight:600;color:#ff8800;">-</td>
                     </tr>
                     <tr>
-                        <td>清洁绿化</td>
-                        <td><span class="row-value" data-id="cleaningGreen" data-type="float">3.55<span class="row-unit">元/㎡/年</span></span></td>
-                        <td style="color:#888;">(绿化水景36,000+垃圾清运20,000)×12÷189,396</td>
-                        <td id="costCleaningGreen" style="text-align:right;font-weight:600;color:#ff8800;">-</td>
+                        <td>供配电</td>
+                        <td><span class="row-value" data-id="powerSupply" data-type="int">6,800<span class="row-unit">元/年</span></span></td>
+                        <td style="color:#888;">工具、柴油、备件等</td>
+                        <td id="costPowerSupply" style="text-align:right;font-weight:600;color:#ff8800;">-</td>
                     </tr>
                     <tr>
-                        <td>安保监控</td>
-                        <td><span class="row-value" data-id="securitySystem" data-type="float">3.68<span class="row-unit">元/㎡/年</span></span></td>
-                        <td style="color:#888;">秩序维护58,000×12÷189,396</td>
-                        <td id="costSecuritySystem" style="text-align:right;font-weight:600;color:#ff8800;">-</td>
+                        <td>工程日常耗材</td>
+                        <td><span class="row-value" data-id="engineeringMaterial" data-type="int">50,000<span class="row-unit">元/年</span></span></td>
+                        <td style="color:#888;">公区灯泡、瓷砖、墙面等</td>
+                        <td id="costEngineeringMaterial" style="text-align:right;font-weight:600;color:#ff8800;">-</td>
                     </tr>
                     <tr>
-                        <td>管理费用</td>
-                        <td><span class="row-value" data-id="adminCost" data-type="int">2,000,000<span class="row-unit">元/年</span></span></td>
-                        <td style="color:#888;">含工程款、物料费、办公费等</td>
-                        <td id="costAdmin" style="text-align:right;font-weight:600;color:#ff8800;">-</td>
+                        <td>化粪池</td>
+                        <td><span class="row-value" data-id="septicTankUnitPrice" data-type="int">14<span class="row-unit">元/立方米</span></span></td>
+                        <td style="color:#888;"><span class="row-value" data-id="septicTankVolume" data-type="int">1,880<span class="row-unit">立方米</span></span>（1-2期1500 + 3期380）</td>
+                        <td id="costSepticTank" style="text-align:right;font-weight:600;color:#ff8800;">-</td>
+                    </tr>
+                    <tr>
+                        <td>电费（公区）</td>
+                        <td><span class="row-value" data-id="electricity" data-type="int">580,000<span class="row-unit">元/年</span></span></td>
+                        <td style="color:#888;">照明、给排水、强弱电机房</td>
+                        <td id="costElectricity" style="text-align:right;font-weight:600;color:#ff8800;">-</td>
+                    </tr>
+                    <tr>
+                        <td>水费</td>
+                        <td><span class="row-value" data-id="water" data-type="int">75,000<span class="row-unit">元/年</span></span></td>
+                        <td style="color:#888;">小区用水</td>
+                        <td id="costWater" style="text-align:right;font-weight:600;color:#ff8800;">-</td>
+                    </tr>
+                    <tr>
+                        <td>保险费</td>
+                        <td><span class="row-value" data-id="insurance" data-type="int">10,000<span class="row-unit">元/年</span></span></td>
+                        <td style="color:#888;">公众责任险</td>
+                        <td id="costInsurance" style="text-align:right;font-weight:600;color:#ff8800;">-</td>
+                    </tr>
+                    <tr>
+                        <td>员工办公费用</td>
+                        <td><span class="row-value" data-id="office" data-type="int">290,000<span class="row-unit">元/年</span></span></td>
+                        <td style="color:#888;">福利、补贴、服装、话费、耗材等</td>
+                        <td id="costOffice" style="text-align:right;font-weight:600;color:#ff8800;">-</td>
+                    </tr>
+                    <tr>
+                        <td>秩序物料</td>
+                        <td><span class="row-value" data-id="securityMaterial" data-type="int">30,000<span class="row-unit">元/年</span></span></td>
+                        <td style="color:#888;">灭火器、灭火器箱等</td>
+                        <td id="costSecurityMaterial" style="text-align:right;font-weight:600;color:#ff8800;">-</td>
                     </tr>
                     <tr style="background:rgba(0,212,255,0.1);font-weight:600;">
-                        <td colspan="3" style="color:#00d4ff;">设备及运营成本合计</td>
+                        <td colspan="3" style="color:#00d4ff;">设备及能耗小计</td>
                         <td id="costEquipmentTotal" style="text-align:right;color:#00d4ff;font-size:1.1em;">-</td>
                     </tr>
                 </tbody>
             </table></div>
-            <div style="margin-top:15px;">
-                <span class="row-label" style="display:inline;margin-right:10px;">税费率</span>
-                <span class="row-value" data-id="taxRate" data-type="float">6<span class="row-unit">%</span></span>
-                <span style="color:#888;font-size:0.85em;margin-left:10px;">（按物业费收入计算）</span>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span class="icon">💼</span> 税费与利润</div>
+            <div class="info">税费与净利润按"收入"计提，盈亏平衡条件 = 基础成本 = 收入 × (1 - 所得税率 - 净利润率)。</div>
+            <div class="row">
+                <span class="row-label">企业所得税（按收入）</span>
+                <span class="row-value" data-id="incomeTaxRate" data-type="float">6<span class="row-unit">%</span></span>
+            </div>
+            <div class="row">
+                <span class="row-label">企业净利润（按收入）</span>
+                <span class="row-value" data-id="profitRate" data-type="float">10<span class="row-unit">%</span></span>
             </div>
         </div>
 
-        <!-- 计算结果 -->
         <div class="card">
             <div class="card-title"><span class="icon">📈</span> 计算结果</div>
 
@@ -511,16 +668,16 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td>物业费（当前缴费率）</td>
-                        <td style="text-align:right;font-weight:600;color:#00d4ff;" id="propertyIncomeCurrent">-</td>
+                        <td>已入住物业费</td>
+                        <td style="text-align:right;font-weight:600;color:#00d4ff;" id="incomeOccupiedDisplay">-</td>
                     </tr>
                     <tr>
-                        <td>车库管理费（业主自有）</td>
-                        <td style="text-align:right;font-weight:600;color:#00d4ff;" id="incomeParkingMgmtDisplay">-</td>
+                        <td>未入住物业费</td>
+                        <td style="text-align:right;font-weight:600;color:#00d4ff;" id="incomeVacantDisplay">-</td>
                     </tr>
                     <tr>
-                        <td>车库租赁费</td>
-                        <td style="text-align:right;font-weight:600;color:#00d4ff;" id="incomeParkingLeaseDisplay">-</td>
+                        <td>车位费</td>
+                        <td style="text-align:right;font-weight:600;color:#00d4ff;" id="incomeParkingDisplay">-</td>
                     </tr>
                     <tr>
                         <td>广告收入</td>
@@ -551,15 +708,11 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td>保安（长期工）</td>
-                        <td style="text-align:right;" id="costSecurityLongTermResult">-</td>
+                        <td>保安（普通+领班）外包</td>
+                        <td style="text-align:right;" id="costSecurityResult">-</td>
                     </tr>
                     <tr>
-                        <td>保安（临时工）</td>
-                        <td style="text-align:right;" id="costSecurityTempResult">-</td>
-                    </tr>
-                    <tr>
-                        <td>保洁</td>
+                        <td>保洁外包</td>
                         <td style="text-align:right;" id="costCleaningResult">-</td>
                     </tr>
                     <tr>
@@ -567,12 +720,8 @@
                         <td style="text-align:right;" id="costMaintenanceResult">-</td>
                     </tr>
                     <tr>
-                        <td>绿化</td>
-                        <td style="text-align:right;" id="costGreenResult">-</td>
-                    </tr>
-                    <tr>
-                        <td>高管</td>
-                        <td style="text-align:right;" id="costExecutiveResult">-</td>
+                        <td>物业经理</td>
+                        <td style="text-align:right;" id="costManagerResult">-</td>
                     </tr>
                     <tr>
                         <td>管家</td>
@@ -583,43 +732,39 @@
                         <td style="text-align:right;" id="laborCost">-</td>
                     </tr>
                     <tr>
-                        <td>电梯维保</td>
+                        <td>绿化与外包服务</td>
+                        <td style="text-align:right;" id="costGreenServiceResult">-</td>
+                    </tr>
+                    <tr>
+                        <td>电梯维修</td>
                         <td style="text-align:right;" id="costElevatorMaintenanceResult">-</td>
                     </tr>
                     <tr>
-                        <td>电梯电费</td>
-                        <td style="text-align:right;" id="costElevatorPowerResult">-</td>
-                    </tr>
-                    <tr>
-                        <td>消防维护</td>
+                        <td>消防维保</td>
                         <td style="text-align:right;" id="costFireMaintenanceResult">-</td>
                     </tr>
                     <tr>
-                        <td>公共电费</td>
-                        <td style="text-align:right;" id="costPublicPowerResult">-</td>
+                        <td>消防维修</td>
+                        <td style="text-align:right;" id="costFireRepairResult">-</td>
                     </tr>
                     <tr>
-                        <td>清洁绿化</td>
-                        <td style="text-align:right;" id="costCleaningGreenResult">-</td>
-                    </tr>
-                    <tr>
-                        <td>安保监控</td>
-                        <td style="text-align:right;" id="costSecuritySystemResult">-</td>
-                    </tr>
-                    <tr>
-                        <td>管理费用</td>
-                        <td style="text-align:right;" id="costAdminResult">-</td>
-                    </tr>
-                    <tr>
-                        <td>税费（随收入浮动）</td>
-                        <td style="text-align:right;" id="costTaxResult">-</td>
+                        <td>设备及能耗合计</td>
+                        <td style="text-align:right;" id="costEquipmentResult">-</td>
                     </tr>
                     <tr style="background:rgba(255,136,0,0.1);font-weight:600;">
-                        <td>运营成本小计</td>
-                        <td style="text-align:right;" id="costOperationsTotal">-</td>
+                        <td>基础成本小计（不含税+利润）</td>
+                        <td style="text-align:right;" id="baseCost">-</td>
+                    </tr>
+                    <tr>
+                        <td>企业所得税</td>
+                        <td style="text-align:right;" id="costIncomeTaxResult">-</td>
+                    </tr>
+                    <tr>
+                        <td>企业净利润（目标）</td>
+                        <td style="text-align:right;" id="costProfitResult">-</td>
                     </tr>
                     <tr style="background:rgba(0,212,255,0.15);font-weight:600;">
-                        <td style="color:#00d4ff;">总成本</td>
+                        <td style="color:#00d4ff;">总成本（含税+净利润目标）</td>
                         <td style="text-align:right;color:#00d4ff;font-size:1.1em;" id="totalCost">-</td>
                     </tr>
                 </tbody>
@@ -627,7 +772,7 @@
 
             <div class="section-title">盈亏</div>
             <div class="result-row">
-                <span class="result-label">年度盈亏</span>
+                <span class="result-label">年度盈亏（含税+净利润目标后）</span>
                 <span class="result-value" id="profit">-</span>
             </div>
             <div class="result-row">
@@ -635,24 +780,23 @@
                 <span class="result-value neutral" id="breakEvenRate">-</span>
             </div>
             <div class="result-row">
-                <span class="result-label">盈亏平衡物业费单价</span>
+                <span class="result-label">盈亏平衡物业费综合单价</span>
                 <span class="result-value neutral" id="breakEvenFee">-</span>
             </div>
         </div>
 
-        <!-- 敏感性分析 -->
         <div class="card">
             <div class="card-title"><span class="icon">📊</span> 敏感性分析</div>
 
             <div class="tab-container">
                 <div class="tab active" data-tab="payment">按缴费率</div>
-                <div class="tab" data-tab="fee">按物业费单价</div>
+                <div class="tab" data-tab="fee">按物业费综合单价</div>
             </div>
 
             <div class="tab-content active" id="tab-payment">
                 <div class="table-wrap"><table class="sensitivity-table">
                     <thead>
-                        <tr><th>缴费率</th><th>物业费</th><th>车库+其他</th><th>总收入</th><th>盈亏</th></tr>
+                        <tr><th>缴费率</th><th>物业费</th><th>车位+其他</th><th>总收入</th><th>盈亏</th></tr>
                     </thead>
                     <tbody id="paymentTable"></tbody>
                 </table></div>
@@ -660,15 +804,15 @@
                     <svg viewBox="0 0 600 280" id="chartSvg"></svg>
                 </div>
                 <div class="sensitivity-note">
-                    <strong>按缴费率分析（固定物业费单价 2.9 元/㎡/月）</strong><br>
-                    假设物业费单价不变（永远是2.9元），看看如果提高收费率能达到盈亏平衡。<br>
-                    👉 意义：目前有部分业主欠费，如果能把缴费率从现在的<span id="currentRateDisplay">50%</span>提高到<strong id="targetRateDisplay">XX%</strong>，就能实现盈亏平衡。
+                    <strong>按缴费率分析（固定已入住/未入住单价 2.9 / 2.5 元/㎡/月）</strong><br>
+                    假设物业费单价不变，看看如果提高收费率能达到盈亏平衡（含税+净利润目标）。<br>
+                    👉 意义：当前缴费率 <span id="currentRateDisplay">80%</span>，需提高到 <strong id="targetRateDisplay">XX%</strong> 才能实现含税+净利润的盈亏平衡。
                 </div>
             </div>
             <div class="tab-content" id="tab-fee">
                 <div class="table-wrap"><table class="sensitivity-table">
                     <thead>
-                        <tr><th>单价</th><th>物业费</th><th>车库+其他</th><th>总收入</th><th>盈亏</th></tr>
+                        <tr><th>综合单价</th><th>物业费</th><th>车位+其他</th><th>总收入</th><th>盈亏</th></tr>
                     </thead>
                     <tbody id="feeTable"></tbody>
                 </table></div>
@@ -676,14 +820,13 @@
                     <svg viewBox="0 0 600 280" id="chartFeeSvg"></svg>
                 </div>
                 <div class="sensitivity-note">
-                    <strong>按物业费单价分析（固定缴费率 50%）</strong><br>
-                    假设缴费率不变（永远是50%），看看如果提高物业费单价能达到盈亏平衡。<br>
-                    👉 意义：如果物业费从2.9元涨到<strong id="targetFeeDisplay">XX元</strong>，即使只有50%的业主交费，也能实现盈亏平衡。
+                    <strong>按物业费综合单价分析（固定缴费率 80%，按入住/未入住加权）</strong><br>
+                    假设缴费率不变，看看如果提高物业费综合单价能达到盈亏平衡（含税+净利润目标）。<br>
+                    👉 意义：综合单价从 <span id="currentFeeDisplay">2.70</span> 元/㎡/月涨到 <strong id="targetFeeDisplay">XX元</strong>，在 80% 缴费率下也能实现含税+净利润的盈亏平衡。
                 </div>
             </div>
         </div>
 
-        <!-- 法律依据 -->
         <div class="reference">
             <div class="reference-title">法律依据</div>
             <p>《物业服务收费管理办法》（发改价格[2003]1864号） | 《物业服务定价成本监审办法（试行）》（发改价格[2007]2285号） | 《物业管理条例》（2018年修订）</p>
@@ -691,340 +834,333 @@
     </div>
 
     <script>
-        // 参数存储
         var params = {
             households: 1784,
             totalArea: 189396,
             elevatorCount: 118,
-            parkingSpaces: 350,
-            currentFee: 2.9,
-            parkingMgmtSpaces: 0,
-            parkingManagementFee: 80,
-            parkingMgmtUsage: 0,
-            parkingLeaseSpaces: 350,
-            parkingLeaseFee: 300,
-            parkingLeaseUsage: 0,
+            occupancyRate: 50,
+
+            occupiedFee: 2.9,
+            vacantFee: 2.5,
+            paymentRate: 80,
+
+            // 车位费：按地块，购买车位业主交管理费(80)，未购业主交清洁照明费(50)
+            households1: 443,
+            households2: 213,
+            households3: 600,
+            households4: 528,
+            buyRatio1: 50,
+            buyRatio2: 50,
+            buyRatio3: 50,
+            buyRatio4: 50,
+            parkingMgmtFee: 80,
+            parkingCleanFee: 50,
+
             advertisingIncome: 120000,
             lockerIncome: 18000,
             otherIncome: 0,
-            paymentRate: 50,
-            securityLongTerm: 13,
-            securityTemp: 4,
-            cleaningStaff: 25,
-            cleaningGrossSalary: 2472,
+
+            securityStaff: 30,
+            securityOutsourceFee: 5000,
+            securityLeader: 2,
+            securityLeaderFee: 6000,
+            cleaningStaff: 30,
+            cleaningOutsourceFee: 3000,
+
             maintenanceStaff: 6,
-            greenStaff: 4,
-            executiveStaff: 2,
-            butlerStaff: 4,
-            securityLongTermSalary: 4500,
-            securityTempDaily: 130,
-            tempWorkDays: 26,
             maintenanceSalary: 6000,
-            greenSalary: 4000,
-            executiveSalary: 13500,
+            managerStaff: 1,
+            managerSalary: 13500,
+            butlerStaff: 4,
             butlerSalary: 5200,
-            socialFactor: 1.3,
-            elevatorMaintenance: 450,
-            elevatorPower: 400,
-            fireMaintenance: 1.2,
-            publicPower: 1.5,
-            cleaningGreen: 3.55,
-            securitySystem: 3.68,
-            adminCost: 2000000,
-            taxRate: 6
+            socialFactor: 1.30,
+
+            greenAreaUnitCost: 5.26,
+            greenTreeReplacement: 60000,
+            greenMaterial: 3000,
+            activityCost: 50000,
+            pestControl: 15000,
+            smokeCleaning: 3000,
+            garbageRemoval: 7200,
+
+            elevatorMaintenancePerUnit: 800,
+            fireMaintenancePerArea: 0.20,
+            fireRepairPerArea: 0.014,
+            powerSupply: 6800,
+            engineeringMaterial: 50000,
+            septicTankVolume: 1880,
+            septicTankUnitPrice: 14,
+            electricity: 580000,
+            water: 75000,
+            insurance: 10000,
+            office: 290000,
+            securityMaterial: 30000,
+
+            incomeTaxRate: 6,
+            profitRate: 10
         };
 
-        // 格式化货币（统一为元，带千分位）
+        var SVG_NS = 'http://www.w3.org/2000/svg';
+
+        function svgEl(tag, attrs, text) {
+            var el = document.createElementNS(SVG_NS, tag);
+            if (attrs) {
+                for (var k in attrs) {
+                    if (Object.prototype.hasOwnProperty.call(attrs, k)) {
+                        el.setAttribute(k, attrs[k]);
+                    }
+                }
+            }
+            if (text !== undefined && text !== null) {
+                el.textContent = String(text);
+            }
+            return el;
+        }
+
+        function setText(id, text) {
+            var el = document.getElementById(id);
+            if (el) el.textContent = text;
+        }
+
+        function setTextClass(id, text, cls) {
+            var el = document.getElementById(id);
+            if (el) {
+                el.textContent = text;
+                if (cls) el.className = cls;
+            }
+        }
+
+        function clearChildren(el) {
+            while (el && el.firstChild) {
+                el.removeChild(el.firstChild);
+            }
+        }
+
+        function appendCells(row, values, classes) {
+            for (var i = 0; i < values.length; i++) {
+                var td = document.createElement('td');
+                if (classes && classes[i]) td.className = classes[i];
+                if (values[i] !== null && typeof values[i] === 'object' && values[i].tag) {
+                    td.appendChild(values[i]);
+                } else {
+                    td.textContent = String(values[i]);
+                }
+                row.appendChild(td);
+            }
+        }
+
         function formatCurrency(num) {
             return '¥' + Math.round(num).toLocaleString('zh-CN');
         }
 
-        // 计算
+        function formatWithSeparator(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        }
+
         function calculate() {
             var p = params;
 
-            // 收入
-            var propertyIncome100 = p.currentFee * p.totalArea * 12;
-            // 车库管理费（业主自有车位）
-            var parkingMgmtIncome = p.parkingMgmtSpaces * p.parkingManagementFee * 12 * (p.parkingMgmtUsage / 100);
-            // 车库租赁费（物业或代租）
-            var parkingLeaseIncome = p.parkingLeaseSpaces * p.parkingLeaseFee * 12 * (p.parkingLeaseUsage / 100);
+            var occupiedArea = p.totalArea * (p.occupancyRate / 100);
+            var vacantArea = p.totalArea - occupiedArea;
+
+            var occupiedFeeIncome = occupiedArea * p.occupiedFee * 12;
+            var vacantFeeIncome = vacantArea * p.vacantFee * 12;
+            var propertyIncome100 = occupiedFeeIncome + vacantFeeIncome;
+            var occupiedFeeCurrent = occupiedFeeIncome * (p.paymentRate / 100);
+            var vacantFeeCurrent = vacantFeeIncome * (p.paymentRate / 100);
+            var propertyIncomeCurrent = occupiedFeeCurrent + vacantFeeCurrent;
+
+            // 车位费：按地块计算（已购业主交管理费，未购业主交清洁照明费）
+            var households = p.households1 + p.households2 + p.households3 + p.households4;
+            var parkingIncome = 0;
+            var plotParking = [];
+            for (var i = 1; i <= 4; i++) {
+                var h = p['households' + i] || 0;
+                var ratio = (p['buyRatio' + i] || 0) / 100;
+                var bought = h * ratio;
+                var unbought = h - bought;
+                var inc = (bought * p.parkingMgmtFee + unbought * p.parkingCleanFee) * 12;
+                parkingIncome += inc;
+                plotParking.push({ bought: bought, unbought: unbought, inc: inc });
+            }
+
             var advertisingIncome = p.advertisingIncome;
             var lockerIncome = p.lockerIncome;
             var otherIncome = p.otherIncome;
-            var totalIncome100 = propertyIncome100;
-            var totalIncome = propertyIncome100 * (p.paymentRate / 100) + parkingMgmtIncome + parkingLeaseIncome + advertisingIncome + lockerIncome + otherIncome;
 
-            // 成本
-            var securityLongTermCost = p.securityLongTerm * p.securityLongTermSalary * 12 * p.socialFactor;
-            var securityTempCost = p.securityTemp * p.securityTempDaily * p.tempWorkDays * 12 * (1 + (p.socialFactor - 1) * 0.5);
-            var cleaningCost = p.cleaningStaff * p.cleaningGrossSalary * 12 * p.socialFactor;
+            var fixedIncome = parkingIncome + advertisingIncome + lockerIncome + otherIncome;
+            var totalIncome = propertyIncomeCurrent + fixedIncome;
+
+            var securityCost = p.securityStaff * p.securityOutsourceFee * 12;
+            var securityLeaderCost = p.securityLeader * p.securityLeaderFee * 12;
+            var cleaningCost = p.cleaningStaff * p.cleaningOutsourceFee * 12;
+            var outsourceLaborCost = securityCost + securityLeaderCost + cleaningCost;
+
             var maintenanceCost = p.maintenanceStaff * p.maintenanceSalary * 12 * p.socialFactor;
-            var greenCost = p.greenStaff * p.greenSalary * 12 * p.socialFactor;
-            var executiveCost = p.executiveStaff * p.executiveSalary * 12; // 管理岗工资已含社保，不再乘社保系数
+            var managerCost = p.managerStaff * p.managerSalary * 12;
             var butlerCost = p.butlerStaff * p.butlerSalary * 12 * p.socialFactor;
-            var laborCost = securityLongTermCost + securityTempCost + cleaningCost + maintenanceCost + greenCost + executiveCost + butlerCost;
+            var inhouseLaborCost = maintenanceCost + managerCost + butlerCost;
 
-            // 更新人力成本明细
-            document.getElementById('costSecurityLongTerm').textContent = formatCurrency(securityLongTermCost);
-            document.getElementById('costSecurityTemp').textContent = formatCurrency(securityTempCost);
-            document.getElementById('costCleaning').textContent = formatCurrency(cleaningCost);
-            document.getElementById('costMaintenance').textContent = formatCurrency(maintenanceCost);
-            document.getElementById('costGreen').textContent = formatCurrency(greenCost);
-            document.getElementById('costExecutive').textContent = formatCurrency(executiveCost);
-            document.getElementById('costButler').textContent = formatCurrency(butlerCost);
-            document.getElementById('costLaborTotal').textContent = formatCurrency(laborCost);
+            var laborCost = outsourceLaborCost + inhouseLaborCost;
 
-            var elevatorMaintenanceCost = p.elevatorMaintenance * p.elevatorCount * 12;
-            var elevatorPowerCost = p.elevatorPower * p.elevatorCount * 12;
-            var fireMaintenanceCost = p.fireMaintenance * p.totalArea;
-            var publicPowerCost = p.publicPower * p.totalArea;
-            var cleaningGreenCost = p.cleaningGreen * p.totalArea;
-            var securitySystemCost = p.securitySystem * p.totalArea;
-            var adminCostFixed = p.adminCost;
-            var taxCost = totalIncome * (p.taxRate / 100);
-            var equipmentCost = elevatorMaintenanceCost + elevatorPowerCost;
-            var publicCost = fireMaintenanceCost + publicPowerCost + cleaningGreenCost + securitySystemCost;
-            var totalCost = laborCost + equipmentCost + publicCost + adminCostFixed + taxCost;
+            var greenPublicArea = 256000 / p.greenAreaUnitCost;
+            var greenAreaCost = p.greenAreaUnitCost * greenPublicArea;
+            var greenServiceCost = greenAreaCost + p.greenTreeReplacement + p.greenMaterial
+                                   + p.activityCost + p.pestControl + p.smokeCleaning + p.garbageRemoval;
 
-            // 更新设备及运营成本明细
-            document.getElementById('costElevatorMaintenance').textContent = formatCurrency(elevatorMaintenanceCost);
-            document.getElementById('costElevatorPower').textContent = formatCurrency(elevatorPowerCost);
-            document.getElementById('costFireMaintenance').textContent = formatCurrency(fireMaintenanceCost);
-            document.getElementById('costPublicPower').textContent = formatCurrency(publicPowerCost);
-            document.getElementById('costCleaningGreen').textContent = formatCurrency(cleaningGreenCost);
-            document.getElementById('costSecuritySystem').textContent = formatCurrency(securitySystemCost);
-            document.getElementById('costAdmin').textContent = formatCurrency(adminCostFixed);
-            document.getElementById('costTaxResult').textContent = formatCurrency(taxCost);
-            document.getElementById('costEquipmentTotal').textContent = formatCurrency(equipmentCost + publicCost + adminCostFixed + taxCost);
+            var elevatorMaintenanceCost = p.elevatorMaintenancePerUnit * p.elevatorCount;
+            var fireMaintenanceCost = p.fireMaintenancePerArea * p.totalArea;
+            var fireRepairCost = p.fireRepairPerArea * p.totalArea;
+            var septicTankCost = p.septicTankVolume * p.septicTankUnitPrice;
+            var equipmentCost = elevatorMaintenanceCost + fireMaintenanceCost + fireRepairCost
+                                + p.powerSupply + p.engineeringMaterial + septicTankCost
+                                + p.electricity + p.water + p.insurance + p.office + p.securityMaterial;
 
-            // 盈亏平衡计算
-            // 固定成本（不含税）
-            var fixedCost = laborCost + equipmentCost + publicCost + adminCostFixed;
-            // 固定收入（广告、快递柜、其他不随缴费率变化）
-            var fixedIncome = advertisingIncome + lockerIncome + otherIncome;
-            // 目标总收入 = 固定成本 / (1 - 税率)
-            var targetTotalIncome = fixedCost / (1 - p.taxRate / 100);
+            var baseCost = laborCost + greenServiceCost + equipmentCost;
 
-            // 1. 盈亏平衡收缴率 (广告、快递柜、其他、车库管理费、车库租赁费不受物业费缴费率影响)
-            var breakEvenRate = ((targetTotalIncome - fixedIncome) / propertyIncome100) * 100;
-
-            // 2. 盈亏平衡物业费单价 (基于当前收缴率)
-            var parkingTotalCurrent = parkingMgmtIncome + parkingLeaseIncome;
-            var requiredPropertyIncome = targetTotalIncome - fixedIncome - parkingTotalCurrent;
-            var breakEvenFee = requiredPropertyIncome / (p.paymentRate / 100) / (p.totalArea * 12);
+            var incomeTaxCost = totalIncome * (p.incomeTaxRate / 100);
+            var profitTarget = totalIncome * (p.profitRate / 100);
+            var totalCost = baseCost + incomeTaxCost + profitTarget;
 
             var profit = totalIncome - totalCost;
 
-            // 更新收入显示 - 按当前缴费率计算
-            var propertyIncomeCurrent = propertyIncome100 * (p.paymentRate / 100);
-            var totalIncomeCurrent = propertyIncomeCurrent + parkingMgmtIncome + parkingLeaseIncome + advertisingIncome + lockerIncome + otherIncome;
+            setText('incomeOccupiedFee', formatCurrency(occupiedFeeCurrent));
+            setText('incomeVacantFee', formatCurrency(vacantFeeCurrent));
+            setText('incomePaymentRate', p.paymentRate.toFixed(0) + '%');
+            setText('incomeParkingFee', formatCurrency(parkingIncome));
+            setText('households', formatWithSeparator(households));
+            for (var j = 1; j <= 4; j++) {
+                setText('parkBought' + j, plotParking[j - 1].bought.toFixed(0) + '户');
+                setText('parkUnbought' + j, plotParking[j - 1].unbought.toFixed(0) + '户');
+                setText('parkIncome' + j, formatCurrency(plotParking[j - 1].inc));
+            }
+            setText('parkIncomeTotal', formatCurrency(parkingIncome));
+            setText('incomeAdvertising', formatCurrency(advertisingIncome));
+            setText('incomeLocker', formatCurrency(lockerIncome));
+            setText('incomeOther', formatCurrency(otherIncome));
 
-            document.getElementById('propertyIncomeCurrent').textContent = formatCurrency(propertyIncomeCurrent);
-            document.getElementById('incomeParkingMgmt').textContent = formatCurrency(parkingMgmtIncome);
-            document.getElementById('incomeParkingLease').textContent = formatCurrency(parkingLeaseIncome);
-            document.getElementById('incomeAdvertising').textContent = formatCurrency(advertisingIncome);
-            document.getElementById('incomeLocker').textContent = formatCurrency(lockerIncome);
-            document.getElementById('incomeOther').textContent = formatCurrency(otherIncome);
-            document.getElementById('incomeParkingMgmtDisplay').textContent = formatCurrency(parkingMgmtIncome);
-            document.getElementById('incomeParkingLeaseDisplay').textContent = formatCurrency(parkingLeaseIncome);
-            document.getElementById('incomeAdvertisingDisplay').textContent = formatCurrency(advertisingIncome);
-            document.getElementById('incomeLockerDisplay').textContent = formatCurrency(lockerIncome);
-            document.getElementById('otherIncomeDisplay').textContent = formatCurrency(otherIncome);
-            document.getElementById('totalIncome').textContent = formatCurrency(totalIncomeCurrent);
-            document.getElementById('incomeTotalDisplay').textContent = formatCurrency(totalIncomeCurrent);
+            setText('incomeOccupiedDisplay', formatCurrency(occupiedFeeCurrent));
+            setText('incomeVacantDisplay', formatCurrency(vacantFeeCurrent));
+            setText('incomeParkingDisplay', formatCurrency(parkingIncome));
+            setText('incomeAdvertisingDisplay', formatCurrency(advertisingIncome));
+            setText('incomeLockerDisplay', formatCurrency(lockerIncome));
+            setText('otherIncomeDisplay', formatCurrency(otherIncome));
+            setText('totalIncome', formatCurrency(totalIncome));
+            setText('incomeTotalDisplay', formatCurrency(totalIncome));
 
-            // 更新收入参数表格中的年度收入
-            document.getElementById('incomePropertyFee').textContent = formatCurrency(propertyIncomeCurrent);
-            document.getElementById('incomeParkingMgmt').textContent = formatCurrency(parkingMgmtIncome);
-            document.getElementById('incomeParkingLease').textContent = formatCurrency(parkingLeaseIncome);
-            document.getElementById('incomeAdvertising').textContent = formatCurrency(advertisingIncome);
-            document.getElementById('incomeLocker').textContent = formatCurrency(lockerIncome);
-            document.getElementById('incomeOther').textContent = formatCurrency(otherIncome);
+            setText('costSecurity', formatCurrency(securityCost));
+            setText('costSecurityLeader', formatCurrency(securityLeaderCost));
+            setText('costCleaning', formatCurrency(cleaningCost));
+            setText('costOutsourceTotal', formatCurrency(outsourceLaborCost));
+            setText('costMaintenance', formatCurrency(maintenanceCost));
+            setText('costManager', formatCurrency(managerCost));
+            setText('costButler', formatCurrency(butlerCost));
+            setText('costInhouseTotal', formatCurrency(inhouseLaborCost));
 
-            // 更新成本明细结果
-            document.getElementById('costSecurityLongTermResult').textContent = formatCurrency(securityLongTermCost);
-            document.getElementById('costSecurityTempResult').textContent = formatCurrency(securityTempCost);
-            document.getElementById('costCleaningResult').textContent = formatCurrency(cleaningCost);
-            document.getElementById('costMaintenanceResult').textContent = formatCurrency(maintenanceCost);
-            document.getElementById('costGreenResult').textContent = formatCurrency(greenCost);
-            document.getElementById('costExecutiveResult').textContent = formatCurrency(executiveCost);
-            document.getElementById('costButlerResult').textContent = formatCurrency(butlerCost);
-            document.getElementById('laborCost').textContent = formatCurrency(laborCost);
-            document.getElementById('costElevatorMaintenanceResult').textContent = formatCurrency(elevatorMaintenanceCost);
-            document.getElementById('costElevatorPowerResult').textContent = formatCurrency(elevatorPowerCost);
-            document.getElementById('costFireMaintenanceResult').textContent = formatCurrency(fireMaintenanceCost);
-            document.getElementById('costPublicPowerResult').textContent = formatCurrency(publicPowerCost);
-            document.getElementById('costCleaningGreenResult').textContent = formatCurrency(cleaningGreenCost);
-            document.getElementById('costSecuritySystemResult').textContent = formatCurrency(securitySystemCost);
-            document.getElementById('costAdminResult').textContent = formatCurrency(adminCostFixed);
-            document.getElementById('costOperationsTotal').textContent = formatCurrency(equipmentCost + publicCost + adminCostFixed + taxCost);
-            document.getElementById('totalCost').textContent = formatCurrency(totalCost);
+            setText('costGreenArea', formatCurrency(greenAreaCost));
+            setText('costGreenTree', formatCurrency(p.greenTreeReplacement));
+            setText('costGreenMaterial', formatCurrency(p.greenMaterial));
+            setText('costActivity', formatCurrency(p.activityCost));
+            setText('costPestControl', formatCurrency(p.pestControl));
+            setText('costSmokeCleaning', formatCurrency(p.smokeCleaning));
+            setText('costGarbageRemoval', formatCurrency(p.garbageRemoval));
+            setText('costGreenServiceTotal', formatCurrency(greenServiceCost));
 
-            var profitEl = document.getElementById('profit');
-            profitEl.textContent = (profit >= 0 ? '+' : '') + formatCurrency(profit);
-            profitEl.className = 'result-value ' + (profit >= 0 ? 'profit' : 'loss');
+            setText('costElevatorMaintenance', formatCurrency(elevatorMaintenanceCost));
+            setText('costFireMaintenance', formatCurrency(fireMaintenanceCost));
+            setText('costFireRepair', formatCurrency(fireRepairCost));
+            setText('costPowerSupply', formatCurrency(p.powerSupply));
+            setText('costEngineeringMaterial', formatCurrency(p.engineeringMaterial));
+            setText('costSepticTank', formatCurrency(septicTankCost));
+            setText('costElectricity', formatCurrency(p.electricity));
+            setText('costWater', formatCurrency(p.water));
+            setText('costInsurance', formatCurrency(p.insurance));
+            setText('costOffice', formatCurrency(p.office));
+            setText('costSecurityMaterial', formatCurrency(p.securityMaterial));
+            setText('costEquipmentTotal', formatCurrency(equipmentCost));
 
-            document.getElementById('breakEvenRate').textContent = breakEvenRate.toFixed(1) + '%';
-            document.getElementById('breakEvenFee').textContent = breakEvenFee.toFixed(2) + '元/㎡/月';
+            setText('costSecurityResult', formatCurrency(securityCost + securityLeaderCost));
+            setText('costCleaningResult', formatCurrency(cleaningCost));
+            setText('costMaintenanceResult', formatCurrency(maintenanceCost));
+            setText('costManagerResult', formatCurrency(managerCost));
+            setText('costButlerResult', formatCurrency(butlerCost));
+            setText('laborCost', formatCurrency(laborCost));
+            setText('costGreenServiceResult', formatCurrency(greenServiceCost));
+            setText('costElevatorMaintenanceResult', formatCurrency(elevatorMaintenanceCost));
+            setText('costFireMaintenanceResult', formatCurrency(fireMaintenanceCost));
+            setText('costFireRepairResult', formatCurrency(fireRepairCost));
+            setText('costEquipmentResult', formatCurrency(equipmentCost));
+            setText('baseCost', formatCurrency(baseCost));
+            setText('costIncomeTaxResult', formatCurrency(incomeTaxCost));
+            setText('costProfitResult', formatCurrency(profitTarget));
+            setText('totalCost', formatCurrency(totalCost));
 
-            // 更新敏感性分析说明中的动态数值
-            document.getElementById('currentRateDisplay').textContent = params.paymentRate + '%';
-            document.getElementById('targetRateDisplay').textContent = breakEvenRate.toFixed(1) + '%';
-            document.getElementById('targetFeeDisplay').textContent = breakEvenFee.toFixed(2) + '元';
+            setTextClass('profit',
+                (profit >= 0 ? '+' : '') + formatCurrency(profit),
+                'result-value ' + (profit >= 0 ? 'profit' : 'loss'));
 
-            // 敏感性分析
-            updateSensitivityTable(propertyIncome100, parkingMgmtIncome, parkingLeaseIncome, advertisingIncome, lockerIncome, otherIncome, laborCost, equipmentCost, publicCost, adminCostFixed, p.taxRate, p.totalArea, p.paymentRate);
-            updateChart(breakEvenRate, totalIncome100, totalCost, fixedCost, p.taxRate, parkingMgmtIncome, parkingLeaseIncome, advertisingIncome, lockerIncome, otherIncome);
-            updateChartByFee(totalCost, propertyIncome100, parkingMgmtIncome, parkingLeaseIncome, advertisingIncome, lockerIncome, otherIncome, laborCost, equipmentCost, publicCost, adminCostFixed, p.taxRate, p.totalArea, p.paymentRate);
+            var availRate = 1 - p.incomeTaxRate / 100 - p.profitRate / 100;
+            if (availRate <= 0) availRate = 0.0001;
+            var targetTotalIncome = baseCost / availRate;
+            var targetPropertyIncome = targetTotalIncome - fixedIncome;
+            var breakEvenRate = (targetPropertyIncome / propertyIncome100) * 100;
+            var breakEvenFee = targetPropertyIncome / (p.totalArea * 12);
+
+            setText('breakEvenRate', breakEvenRate.toFixed(1) + '%');
+            setText('breakEvenFee', breakEvenFee.toFixed(2) + '元/㎡/月');
+
+            setText('currentRateDisplay', p.paymentRate + '%');
+            setText('targetRateDisplay', breakEvenRate.toFixed(1) + '%');
+            var currentCompositeFee = (occupiedArea * p.occupiedFee + vacantArea * p.vacantFee) / p.totalArea;
+            setText('currentFeeDisplay', currentCompositeFee.toFixed(2));
+            setText('targetFeeDisplay', breakEvenFee.toFixed(2) + '元');
+
+            updateSensitivityTable(propertyIncome100, fixedIncome, baseCost, p.incomeTaxRate, p.profitRate);
+            updateChart(breakEvenRate, propertyIncome100, fixedIncome, baseCost, p.incomeTaxRate, p.profitRate);
+            updateChartByFee(baseCost, propertyIncome100, fixedIncome, p.incomeTaxRate, p.profitRate, p.paymentRate, currentCompositeFee);
         }
 
-        function updateSensitivityTable(propertyIncome100, parkingMgmtIncome, parkingLeaseIncome, advertisingIncome, lockerIncome, otherIncome, laborCost, equipmentCost, publicCost, adminCostFixed, taxRate, totalArea, paymentRate) {
-            var fixedCost = laborCost + equipmentCost + publicCost + adminCostFixed;
-            var fixedIncome = parkingMgmtIncome + parkingLeaseIncome + advertisingIncome + lockerIncome + otherIncome;
+        function updateSensitivityTable(propertyIncome100, fixedIncome, baseCost, incomeTaxRate, profitRate) {
+            var availRate = 1 - incomeTaxRate / 100 - profitRate / 100;
+            if (availRate <= 0) availRate = 0.0001;
 
-            // 按缴费率
             var paymentTable = document.getElementById('paymentTable');
-            paymentTable.innerHTML = '';
-            [40, 50, 60, 70, 80, 90, 100].forEach(function(rate) {
+            clearChildren(paymentTable);
+            [50, 60, 70, 80, 90, 100].forEach(function(rate) {
                 var propInc = propertyIncome100 * (rate / 100);
                 var total = propInc + fixedIncome;
-                // 动态税费
-                var currentTax = total * (taxRate / 100);
-                var currentCost = fixedCost + currentTax;
+                var currentTax = total * (incomeTaxRate / 100);
+                var currentProfit = total * (profitRate / 100);
+                var currentCost = baseCost + currentTax + currentProfit;
                 var diff = total - currentCost;
                 var tr = document.createElement('tr');
                 tr.className = diff >= 0 ? 'profit-row' : 'loss-row';
-                var otherInc = fixedIncome;
-                tr.innerHTML =
-                    '<td>' + rate + '%</td>' +
-                    '<td>' + formatCurrency(propInc) + '</td>' +
-                    '<td>' + formatCurrency(otherInc) + '</td>' +
-                    '<td>' + formatCurrency(total) + '</td>' +
-                    '<td class="' + (diff >= 0 ? 'profit' : 'loss') + '">' + (diff >= 0 ? '+' : '') + formatCurrency(diff) + '</td>';
+                var diffCls = diff >= 0 ? 'profit' : 'loss';
+                var sign = diff >= 0 ? '+' : '';
+                appendCells(tr, [rate + '%', formatCurrency(propInc), formatCurrency(fixedIncome), formatCurrency(total), { tag: 'span' }], [null, null, null, null, diffCls]);
+                tr.lastChild.textContent = sign + formatCurrency(diff);
                 paymentTable.appendChild(tr);
             });
 
-            // 按物业费单价
             var feeTable = document.getElementById('feeTable');
-            feeTable.innerHTML = '';
-            [2.0, 2.3, 2.5, 2.7, 2.9, 3.2, 3.5].forEach(function(fee) {
-                var propInc = fee * totalArea * 12 * (paymentRate / 100);
+            clearChildren(feeTable);
+            [2.0, 2.3, 2.5, 2.7, 2.9, 3.2, 3.5, 4.0].forEach(function(fee) {
+                var propInc = fee * params.totalArea * 12 * (params.paymentRate / 100);
                 var total = propInc + fixedIncome;
-                // 动态税费
-                var currentTax = total * (taxRate / 100);
-                var currentCost = fixedCost + currentTax;
+                var currentTax = total * (incomeTaxRate / 100);
+                var currentProfit = total * (profitRate / 100);
+                var currentCost = baseCost + currentTax + currentProfit;
                 var diff = total - currentCost;
                 var tr = document.createElement('tr');
                 tr.className = diff >= 0 ? 'profit-row' : 'loss-row';
-                var otherInc = fixedIncome;
-                tr.innerHTML =
-                    '<td>' + fee.toFixed(1) + '元</td>' +
-                    '<td>' + formatCurrency(propInc) + '</td>' +
-                    '<td>' + formatCurrency(otherInc) + '</td>' +
-                    '<td>' + formatCurrency(total) + '</td>' +
-                    '<td class="' + (diff >= 0 ? 'profit' : 'loss') + '">' + (diff >= 0 ? '+' : '') + formatCurrency(diff) + '</td>';
+                var diffCls = diff >= 0 ? 'profit' : 'loss';
+                var sign = diff >= 0 ? '+' : '';
+                appendCells(tr, [fee.toFixed(1) + '元', formatCurrency(propInc), formatCurrency(fixedIncome), formatCurrency(total), { tag: 'span' }], [null, null, null, null, diffCls]);
+                tr.lastChild.textContent = sign + formatCurrency(diff);
                 feeTable.appendChild(tr);
             });
         }
 
-        function updateChart(breakEvenRate, totalIncome100, totalCost, fixedCost, taxRate, parkingMgmtIncome, parkingLeaseIncome, advertisingIncome, lockerIncome, otherIncome) {
-            var svg = document.getElementById('chartSvg');
-            var w = 600, h = 280;
-            var pad = { top: 20, right: 20, bottom: 30, left: 60 };
-
-            // 固定收入（不随缴费率变化）
-            var fixedIncome = parkingMgmtIncome + parkingLeaseIncome + advertisingIncome + lockerIncome + otherIncome;
-            // 可变收入（随缴费率变化）
-            var variableIncome100 = totalIncome100;
-
-            // 显示范围：确保能看到平衡点
-            var maxRateDisplay = Math.min(150, breakEvenRate + 30);
-            var data = [];
-            for (var rate = 0; rate <= maxRateDisplay; rate += 5) {
-                var income = variableIncome100 * (rate / 100) + fixedIncome;
-                data.push({ rate: rate, income: income });
-            }
-
-            // Y轴范围 - 动态计算（考虑税费随收入变化），最大值限制1500万
-            var maxIncomeAtDisplay = variableIncome100 * (maxRateDisplay / 100) + fixedIncome;
-            var maxCostAtDisplay = fixedCost + maxIncomeAtDisplay * (taxRate / 100);
-            var maxPossible = Math.max(maxCostAtDisplay, maxIncomeAtDisplay) * 1.2;
-            var niceValue = niceMax(maxPossible);
-            var maxY = niceValue > 15000000 ? 15000000 : niceValue;
-            var yStep = maxY / 4;
-
-            // 坐标转换函数
-            function x(r) {
-                return pad.left + (r / maxRateDisplay) * (w - pad.left - pad.right);
-            }
-            function y(v) {
-                return h - pad.bottom - (v / maxY) * (h - pad.top - pad.bottom);
-            }
-
-            function formatAxisValue(v) {
-                if (v >= 100000000) return (v / 100000000).toFixed(1) + '亿';
-                if (v >= 10000) return (v / 10000).toFixed(0) + '万';
-                return v.toLocaleString('zh-CN');
-            }
-
-            function costAt(rate) {
-                return fixedCost + (variableIncome100 * (rate / 100) + fixedIncome) * (taxRate / 100);
-            }
-
-            // 生成SVG
-            var parts = [];
-
-            // Y轴刻度线 - 固定200万一格
-            var yStepFixed = 2000000;
-            for (var yVal = 0; yVal <= maxY; yVal += yStepFixed) {
-                var yv = y(yVal);
-                parts.push('<line x1="' + pad.left + '" y1="' + yv + '" x2="' + (w - pad.right) + '" y2="' + yv + '" stroke="rgba(255,255,255,0.1)" stroke-dasharray="4"/>');
-                parts.push('<text x="' + (pad.left - 8) + '" y="' + (yv + 4) + '" text-anchor="end" fill="#888" font-size="11">' + formatAxisValue(yVal) + '</text>');
-            }
-
-            // X轴标签
-            for (var r = 0; r <= maxRateDisplay; r += 20) {
-                if (r <= 100 || r === maxRateDisplay) {
-                    parts.push('<text x="' + x(r) + '" y="' + (h - 8) + '" text-anchor="middle" fill="#888" font-size="11">' + r + '%</text>');
-                }
-            }
-            parts.push('<text x="' + (w / 2) + '" y="' + (h - 2) + '" text-anchor="middle" fill="#888" font-size="10">缴费率</text>');
-
-            // 成本线（斜线：起点到终点）
-            var costYStart = y(costAt(0));
-            var costYEnd = y(costAt(maxRateDisplay));
-            parts.push('<line x1="' + pad.left + '" y1="' + costYStart + '" x2="' + (w - pad.right) + '" y2="' + costYEnd + '" stroke="#ff8800" stroke-width="2" stroke-dasharray="6"/>');
-
-            // 当前收缴率下的总成本（标签放Y轴右侧）
-            var currentCost = costAt(params.paymentRate);
-            var currentCostY = Math.max(pad.top, Math.min(h - pad.bottom, y(currentCost)));
-            parts.push('<text x="' + (w - pad.right + 5) + '" y="' + (currentCostY + 4) + '" text-anchor="start" fill="#ff8800" font-size="10">成本 ' + formatAxisValue(currentCost) + '元</text>');
-
-            // 收入线 - 使用polyline确保渲染
-            var points = data.map(function(d) {
-                return x(d.rate) + ',' + y(d.income);
-            }).join(' ');
-            parts.push('<polyline points="' + points + '" fill="none" stroke="#00d4ff" stroke-width="2"/>');
-
-            // 盈亏点
-            if (breakEvenRate <= maxRateDisplay) {
-                var beX = x(breakEvenRate);
-                var beY = y(costAt(breakEvenRate));
-                parts.push('<circle cx="' + beX + '" cy="' + beY + '" r="6" fill="#00ff88"/>');
-                parts.push('<text x="' + beX + '" y="' + (beY - 10) + '" text-anchor="middle" fill="#00ff88" font-size="10">平衡' + breakEvenRate.toFixed(1) + '%</text>');
-            }
-
-            // 当前点
-            var curX = x(params.paymentRate);
-            var curY = y(totalIncome100 * params.paymentRate / 100 + fixedIncome);
-            parts.push('<circle cx="' + curX + '" cy="' + curY + '" r="5" fill="#ff5050"/>');
-            parts.push('<text x="' + curX + '" y="' + (curY - 8) + '" text-anchor="middle" fill="#ff5050" font-size="9">' + params.paymentRate + '%</text>');
-
-            svg.innerHTML = parts.join('');
-        }
-
-        // 计算整齐的Y轴最大值
         function niceMax(value) {
             if (value <= 0) return 1000000;
             var magnitude = Math.pow(10, Math.floor(Math.log10(value)));
@@ -1038,36 +1174,104 @@
             return nice * magnitude;
         }
 
-        // 按物业费单价的盈亏曲线
-        function updateChartByFee(totalCost, propertyIncome100, parkingMgmtIncome, parkingLeaseIncome, advertisingIncome, lockerIncome, otherIncome, laborCost, equipmentCost, publicCost, adminCostFixed, taxRate, totalArea, paymentRate) {
-            var svg = document.getElementById('chartFeeSvg');
+        function formatAxisValue(v) {
+            if (v >= 100000000) return (v / 100000000).toFixed(1) + '亿';
+            if (v >= 10000) return (v / 10000).toFixed(0) + '万';
+            return v.toLocaleString('zh-CN');
+        }
+
+        function updateChart(breakEvenRate, propertyIncome100, fixedIncome, baseCost, incomeTaxRate, profitRate) {
+            var svg = document.getElementById('chartSvg');
             if (!svg) return;
+            clearChildren(svg);
 
             var w = 600, h = 280;
             var pad = { top: 20, right: 20, bottom: 30, left: 60 };
 
-            // 计算固定成本
-            var fixedCost = laborCost + equipmentCost + publicCost + adminCostFixed;
-            // 固定收入（不随缴费率变化）
-            var fixedIncome = parkingMgmtIncome + parkingLeaseIncome + advertisingIncome + lockerIncome + otherIncome;
+            var availRate = 1 - incomeTaxRate / 100 - profitRate / 100;
+            if (availRate <= 0) availRate = 0.0001;
 
-            // X轴范围：物业费单价 1.0 到 5.0
-            var minFee = 1.0, maxFee = 5.0, step = 0.2;
-            var currentPaymentRate = paymentRate / 100;
+            var maxRateDisplay = Math.min(150, Math.max(breakEvenRate + 20, 120));
 
-            var data = [];
-            for (var fee = minFee; fee <= maxFee; fee += step) {
-                var income = fee * totalArea * 12 * currentPaymentRate + fixedIncome;
-                data.push({ fee: fee, income: income });
+            var maxIncomeAtDisplay = propertyIncome100 * (maxRateDisplay / 100) + fixedIncome;
+            var maxCostAtDisplay = maxIncomeAtDisplay / availRate;
+            var maxPossible = Math.max(maxCostAtDisplay, maxIncomeAtDisplay) * 1.15;
+            var maxY = Math.min(15000000, niceMax(maxPossible));
+
+            function x(r) {
+                return pad.left + (r / maxRateDisplay) * (w - pad.left - pad.right);
+            }
+            function y(v) {
+                return h - pad.bottom - (v / maxY) * (h - pad.top - pad.bottom);
+            }
+            function costAt(rate) {
+                return (propertyIncome100 * (rate / 100) + fixedIncome) / availRate;
             }
 
-            // Y轴范围 - 动态计算，最大值限制1500万
-            var maxIncomeAtFee = maxFee * totalArea * 12 * currentPaymentRate + fixedIncome;
-            var maxCostAtFee = fixedCost + maxIncomeAtFee * (taxRate / 100);
-            var maxPossible = Math.max(maxCostAtFee, maxIncomeAtFee) * 1.2;
-            var niceValue = niceMax(maxPossible);
-            var maxY = niceValue > 15000000 ? 15000000 : niceValue;
-            var yStep = maxY / 4;
+            var yStepFixed = maxY / 5;
+            for (var yVal = 0; yVal <= maxY + 1; yVal += yStepFixed) {
+                var yv = y(yVal);
+                svg.appendChild(svgEl('line', { x1: pad.left, y1: yv, x2: w - pad.right, y2: yv, stroke: 'rgba(255,255,255,0.1)', 'stroke-dasharray': '4' }));
+                svg.appendChild(svgEl('text', { x: pad.left - 8, y: yv + 4, 'text-anchor': 'end', fill: '#888', 'font-size': 11 }, formatAxisValue(yVal)));
+            }
+
+            for (var r = 0; r <= maxRateDisplay; r += 20) {
+                if (r <= 100 || r === Math.floor(maxRateDisplay / 20) * 20) {
+                    svg.appendChild(svgEl('text', { x: x(r), y: h - 8, 'text-anchor': 'middle', fill: '#888', 'font-size': 11 }, r + '%'));
+                }
+            }
+            svg.appendChild(svgEl('text', { x: w / 2, y: h - 2, 'text-anchor': 'middle', fill: '#888', 'font-size': 10 }, '缴费率'));
+
+            svg.appendChild(svgEl('line', {
+                x1: pad.left, y1: y(costAt(0)),
+                x2: w - pad.right, y2: y(costAt(maxRateDisplay)),
+                stroke: '#ff8800', 'stroke-width': 2, 'stroke-dasharray': '6'
+            }));
+
+            var points = [];
+            for (var rate = 0; rate <= maxRateDisplay; rate += 5) {
+                var income = propertyIncome100 * (rate / 100) + fixedIncome;
+                points.push(x(rate) + ',' + y(income));
+            }
+            svg.appendChild(svgEl('polyline', { points: points.join(' '), fill: 'none', stroke: '#00d4ff', 'stroke-width': 2 }));
+
+            if (breakEvenRate > 0 && breakEvenRate <= maxRateDisplay) {
+                var beX = x(breakEvenRate);
+                var beY = y(costAt(breakEvenRate));
+                svg.appendChild(svgEl('circle', { cx: beX, cy: beY, r: 6, fill: '#00ff88' }));
+                svg.appendChild(svgEl('text', { x: beX, y: beY - 10, 'text-anchor': 'middle', fill: '#00ff88', 'font-size': 10 }, '平衡' + breakEvenRate.toFixed(1) + '%'));
+            }
+
+            var curX = x(params.paymentRate);
+            var curY = y(propertyIncome100 * params.paymentRate / 100 + fixedIncome);
+            svg.appendChild(svgEl('circle', { cx: curX, cy: curY, r: 5, fill: '#ff5050' }));
+            svg.appendChild(svgEl('text', { x: curX, y: curY - 8, 'text-anchor': 'middle', fill: '#ff5050', 'font-size': 9 }, '当前' + params.paymentRate + '%'));
+        }
+
+        function updateChartByFee(baseCost, propertyIncome100, fixedIncome, incomeTaxRate, profitRate, paymentRate, currentCompositeFee) {
+            var svg = document.getElementById('chartFeeSvg');
+            if (!svg) return;
+            clearChildren(svg);
+
+            var w = 600, h = 280;
+            var pad = { top: 20, right: 20, bottom: 30, left: 60 };
+
+            var minFee = 1.0, maxFee = 5.0, step = 0.2;
+            var availRate = 1 - incomeTaxRate / 100 - profitRate / 100;
+            if (availRate <= 0) availRate = 0.0001;
+            var currentPaymentRate = paymentRate / 100;
+
+            function totalAt(fee) {
+                return fee * params.totalArea * 12 * currentPaymentRate + fixedIncome;
+            }
+            function costAtFee(fee) {
+                return totalAt(fee) / availRate;
+            }
+
+            var maxIncomeAtFee = totalAt(maxFee);
+            var maxCostAtFee = costAtFee(maxFee);
+            var maxPossible = Math.max(maxIncomeAtFee, maxCostAtFee) * 1.15;
+            var maxY = Math.min(15000000, niceMax(maxPossible));
 
             function x(f) {
                 return pad.left + ((f - minFee) / (maxFee - minFee)) * (w - pad.left - pad.right);
@@ -1076,91 +1280,80 @@
                 return h - pad.bottom - (v / maxY) * (h - pad.top - pad.bottom);
             }
 
-            function formatAxisValue(v) {
-                if (v >= 100000000) return (v / 100000000).toFixed(1) + '亿';
-                if (v >= 10000) return (v / 10000).toFixed(0) + '万';
-                return v.toLocaleString('zh-CN');
-            }
-
-            function costAtFee(fee) {
-                var income = fee * totalArea * 12 * currentPaymentRate + fixedIncome;
-                return fixedCost + income * (taxRate / 100);
-            }
-
-            var parts = [];
-
-            // Y轴刻度线 - 固定200万一格
-            var yStepFixed = 2000000;
-            for (var yVal = 0; yVal <= maxY; yVal += yStepFixed) {
+            var yStepFixed = maxY / 5;
+            for (var yVal = 0; yVal <= maxY + 1; yVal += yStepFixed) {
                 var yv = y(yVal);
-                parts.push('<line x1="' + pad.left + '" y1="' + yv + '" x2="' + (w - pad.right) + '" y2="' + yv + '" stroke="rgba(255,255,255,0.1)" stroke-dasharray="4"/>');
-                parts.push('<text x="' + (pad.left - 8) + '" y="' + (yv + 4) + '" text-anchor="end" fill="#888" font-size="11">' + formatAxisValue(yVal) + '</text>');
+                svg.appendChild(svgEl('line', { x1: pad.left, y1: yv, x2: w - pad.right, y2: yv, stroke: 'rgba(255,255,255,0.1)', 'stroke-dasharray': '4' }));
+                svg.appendChild(svgEl('text', { x: pad.left - 8, y: yv + 4, 'text-anchor': 'end', fill: '#888', 'font-size': 11 }, formatAxisValue(yVal)));
             }
 
-            // X轴标签
             for (var f = 1; f <= 5; f++) {
-                parts.push('<text x="' + x(f) + '" y="' + (h - 8) + '" text-anchor="middle" fill="#888" font-size="11">' + f.toFixed(1) + '元</text>');
+                svg.appendChild(svgEl('text', { x: x(f), y: h - 8, 'text-anchor': 'middle', fill: '#888', 'font-size': 11 }, f.toFixed(1) + '元'));
             }
-            parts.push('<text x="' + (w / 2) + '" y="' + (h - 2) + '" text-anchor="middle" fill="#888" font-size="10">物业费单价（元/㎡/月）</text>');
+            svg.appendChild(svgEl('text', { x: w / 2, y: h - 2, 'text-anchor': 'middle', fill: '#888', 'font-size': 10 }, '物业费综合单价（元/㎡/月）'));
 
-            // 成本线（斜线）
-            var costYStart = y(costAtFee(minFee));
-            var costYEnd = y(costAtFee(maxFee));
-            parts.push('<line x1="' + pad.left + '" y1="' + costYStart + '" x2="' + (w - pad.right) + '" y2="' + costYEnd + '" stroke="#ff8800" stroke-width="2" stroke-dasharray="6"/>');
+            svg.appendChild(svgEl('line', {
+                x1: pad.left, y1: y(costAtFee(minFee)),
+                x2: w - pad.right, y2: y(costAtFee(maxFee)),
+                stroke: '#ff8800', 'stroke-width': 2, 'stroke-dasharray': '6'
+            }));
 
-            // 当前物业费对应的总成本
-            var currentFeeValue = params.currentFee;
-            var currentCostAtFee = costAtFee(currentFeeValue);
-            var currentCostAtFeeY = Math.max(pad.top, Math.min(h - pad.bottom, y(currentCostAtFee)));
-            parts.push('<text x="' + (w - pad.right + 5) + '" y="' + (currentCostAtFeeY + 4) + '" text-anchor="start" fill="#ff8800" font-size="10">成本 ' + formatAxisValue(currentCostAtFee) + '元</text>');
+            var points = [];
+            for (var fee = minFee; fee <= maxFee + 0.01; fee += step) {
+                points.push(x(fee) + ',' + y(totalAt(fee)));
+            }
+            svg.appendChild(svgEl('polyline', { points: points.join(' '), fill: 'none', stroke: '#00d4ff', 'stroke-width': 2 }));
 
-            // 收入线
-            var points = data.map(function(d) {
-                return x(d.fee) + ',' + y(d.income);
-            }).join(' ');
-            parts.push('<polyline points="' + points + '" fill="none" stroke="#00d4ff" stroke-width="2"/>');
-
-            // 盈亏平衡点
-            var targetTotalIncome = fixedCost / (1 - taxRate / 100);
+            var targetTotalIncome = baseCost / availRate;
             var requiredPropertyIncome = targetTotalIncome - fixedIncome;
-            var breakEvenFeeValue = requiredPropertyIncome / (paymentRate / 100) / (totalArea * 12);
+            var breakEvenFeeValue = requiredPropertyIncome / currentPaymentRate / (params.totalArea * 12);
             if (breakEvenFeeValue >= minFee && breakEvenFeeValue <= maxFee) {
                 var beX = x(breakEvenFeeValue);
                 var beY = y(costAtFee(breakEvenFeeValue));
-                parts.push('<circle cx="' + beX + '" cy="' + beY + '" r="6" fill="#00ff88"/>');
-                parts.push('<text x="' + beX + '" y="' + (beY - 10) + '" text-anchor="middle" fill="#00ff88" font-size="10">平衡' + breakEvenFeeValue.toFixed(2) + '元</text>');
+                svg.appendChild(svgEl('circle', { cx: beX, cy: beY, r: 6, fill: '#00ff88' }));
+                svg.appendChild(svgEl('text', { x: beX, y: beY - 10, 'text-anchor': 'middle', fill: '#00ff88', 'font-size': 10 }, '平衡' + breakEvenFeeValue.toFixed(2) + '元'));
             }
 
-            // 当前点
-            var curX = x(currentFeeValue);
-            var curY = y(currentFeeValue * totalArea * 12 * currentPaymentRate + fixedIncome);
-            parts.push('<circle cx="' + curX + '" cy="' + curY + '" r="5" fill="#ff5050"/>');
-            parts.push('<text x="' + curX + '" y="' + (curY - 8) + '" text-anchor="middle" fill="#ff5050" font-size="9">当前' + currentFeeValue + '元</text>');
-
-            svg.innerHTML = parts.join('');
+            if (currentCompositeFee >= minFee && currentCompositeFee <= maxFee) {
+                var curX = x(currentCompositeFee);
+                var curY = y(totalAt(currentCompositeFee));
+                svg.appendChild(svgEl('circle', { cx: curX, cy: curY, r: 5, fill: '#ff5050' }));
+                svg.appendChild(svgEl('text', { x: curX, y: curY - 8, 'text-anchor': 'middle', fill: '#ff5050', 'font-size': 9 }, '当前' + currentCompositeFee.toFixed(2) + '元'));
+            }
         }
 
-        // 格式化千分位
-        function formatWithSeparator(num) {
-            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-        }
-
-        // 初始化编辑功能
         function initEditing() {
             document.querySelectorAll('.row-value').forEach(function(el) {
+                if (el.dataset.readonly === '1') {
+                    el.style.cursor = 'default';
+                    return;
+                }
                 el.addEventListener('click', function() {
                     if (el.classList.contains('editing')) return;
 
                     var id = el.dataset.id;
                     var type = el.dataset.type;
-                    var currentText = el.textContent.replace(/[^\d.]/g, '');
-                    var unit = el.querySelector('.row-unit') ? el.querySelector('.row-unit').outerHTML : '';
+                    var currentText = el.textContent.replace(/[^\d.\-]/g, '');
+                    var unitEl = el.querySelector('.row-unit');
+                    var unitText = unitEl ? unitEl.textContent : '';
                     var value = parseFloat(currentText) || 0;
 
                     el.classList.add('editing');
-                    el.innerHTML = '<input type="' + (type === 'int' ? 'number' : 'number') + '" step="' + (type === 'float' ? '0.1' : '1') + '" value="' + value + '">' + unit;
+                    while (el.firstChild) el.removeChild(el.firstChild);
 
-                    var input = el.querySelector('input');
+                    var input = document.createElement('input');
+                    input.type = 'number';
+                    input.step = type === 'float' ? '0.1' : '1';
+                    input.value = value;
+                    el.appendChild(input);
+
+                    if (unitText) {
+                        var unitSpan = document.createElement('span');
+                        unitSpan.className = 'row-unit';
+                        unitSpan.textContent = unitText;
+                        el.appendChild(unitSpan);
+                    }
+
                     input.focus();
                     input.select();
 
@@ -1168,7 +1361,14 @@
                         var newValue = parseFloat(input.value) || 0;
                         params[id] = newValue;
                         el.classList.remove('editing');
-                        el.innerHTML = formatWithSeparator(newValue) + unit;
+                        while (el.firstChild) el.removeChild(el.firstChild);
+                        el.appendChild(document.createTextNode(formatWithSeparator(newValue)));
+                        if (unitText) {
+                            var us = document.createElement('span');
+                            us.className = 'row-unit';
+                            us.textContent = unitText;
+                            el.appendChild(us);
+                        }
                         calculate();
                     }
 
@@ -1182,7 +1382,6 @@
                 });
             });
 
-            // Tab切换
             document.querySelectorAll('.tab').forEach(function(tab) {
                 tab.addEventListener('click', function() {
                     document.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('active'); });
@@ -1193,7 +1392,6 @@
             });
         }
 
-        // 初始化
         initEditing();
         calculate();
     </script>
