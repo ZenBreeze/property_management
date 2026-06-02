@@ -1096,7 +1096,8 @@
             var targetTotalIncome = baseCost / availRate;
             var targetPropertyIncome = targetTotalIncome - fixedIncome;
             var breakEvenRate = (targetPropertyIncome / propertyIncome100) * 100;
-            var breakEvenFee = targetPropertyIncome / (p.totalArea * 12);
+            // 盈亏平衡综合单价：在当前缴费率下需要的物业费综合单价
+            var breakEvenFee = targetPropertyIncome / (p.paymentRate / 100) / (p.totalArea * 12);
 
             setText('breakEvenRate', breakEvenRate.toFixed(1) + '%');
             setText('breakEvenFee', breakEvenFee.toFixed(2) + '元/㎡/月');
@@ -1184,7 +1185,7 @@
             var maxRateDisplay = Math.min(150, Math.max(breakEvenRate + 20, 120));
 
             var maxIncomeAtDisplay = propertyIncome100 * (maxRateDisplay / 100) + fixedIncome;
-            var maxCostAtDisplay = maxIncomeAtDisplay / availRate;
+            var maxCostAtDisplay = baseCost + maxIncomeAtDisplay * (1 - availRate);
             var maxPossible = Math.max(maxCostAtDisplay, maxIncomeAtDisplay) * 1.15;
             var maxY = Math.min(15000000, niceMax(maxPossible));
 
@@ -1195,7 +1196,9 @@
                 return h - pad.bottom - (v / maxY) * (h - pad.top - pad.bottom);
             }
             function costAt(rate) {
-                return (propertyIncome100 * (rate / 100) + fixedIncome) / availRate;
+                // 总成本 = 基础成本 + 收入×(所得税率+净利润率)
+                var income = propertyIncome100 * (rate / 100) + fixedIncome;
+                return baseCost + income * (1 - availRate);
             }
 
             var yStepFixed = maxY / 5;
@@ -1255,7 +1258,8 @@
                 return fee * params.totalArea * 12 * currentPaymentRate + fixedIncome;
             }
             function costAtFee(fee) {
-                return totalAt(fee) / availRate;
+                // 总成本 = 基础成本 + 收入×(所得税率+净利润率)
+                return baseCost + totalAt(fee) * (1 - availRate);
             }
 
             var maxIncomeAtFee = totalAt(maxFee);
