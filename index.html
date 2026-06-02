@@ -265,17 +265,18 @@
 
         <div class="card">
             <div class="card-title"><span class="icon">📊</span> 小区基础数据</div>
+            <div class="info">本预算范围为 1/2/3期（1、2、3号地），不含 4 号地（未来由其他物业管理）。</div>
             <div class="row">
-                <span class="row-label">总户数（4地块合计）</span>
-                <span class="row-value" data-id="households" data-type="int" data-readonly="1">1,784<span class="row-unit">户</span></span>
+                <span class="row-label">总户数（1-3期合计）</span>
+                <span class="row-value" data-id="households" data-type="int" data-readonly="1">1,256<span class="row-unit">户</span></span>
             </div>
             <div class="row">
-                <span class="row-label">总建筑面积</span>
-                <span class="row-value" data-id="totalArea" data-type="int">189,396<span class="row-unit">㎡</span></span>
+                <span class="row-label">总建筑面积（1-3期）</span>
+                <span class="row-value" data-id="totalArea" data-type="int">137,652<span class="row-unit">㎡</span></span>
             </div>
             <div class="row">
-                <span class="row-label">电梯数量（4个地块合计）</span>
-                <span class="row-value" data-id="elevatorCount" data-type="int">118<span class="row-unit">部</span></span>
+                <span class="row-label">电梯数量（1-3期合计）</span>
+                <span class="row-value" data-id="elevatorCount" data-type="int">84<span class="row-unit">部</span></span>
             </div>
             <div class="row">
                 <span class="row-label">入住率</span>
@@ -349,61 +350,56 @@
         </div>
 
         <div class="card">
-            <div class="card-title"><span class="icon">🚗</span> 车位费明细（按地块）</div>
-            <div class="info">每个地块输入"户数"和"购买车位业主占比"，系统按"已购户数 × 管理费(80) + 未购户数 × 清洁照明费(50) × 12月"计算。假设每户对应1个车位。</div>
+            <div class="card-title"><span class="icon">🚗</span> 车位费明细（按期）</div>
+            <div class="info">按"已售车位 / 未售车位"分期填入数量。已售车位业主交管理费（默认80元/月），未售车位按清洁照明成本收取（默认50元/月）。年度车位费 = (已售×管理费 + 未售×清洁照明费) × 12。</div>
             <div class="table-wrap"><table class="sensitivity-table">
                 <thead>
                     <tr>
-                        <th>地块</th>
-                        <th>户数</th>
-                        <th>购车位占比</th>
-                        <th>已购(80元)</th>
-                        <th>未购(50元)</th>
+                        <th>期数</th>
+                        <th>已售车位</th>
+                        <th>未售车位</th>
+                        <th>已售收入(80元)</th>
+                        <th>未售收入(50元)</th>
                         <th style="text-align:right;">年度车位费</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td>1号地</td>
-                        <td><span class="row-value" data-id="households1" data-type="int">443<span class="row-unit">户</span></span></td>
-                        <td><span class="row-value" data-id="buyRatio1" data-type="float">50<span class="row-unit">%</span></span></td>
-                        <td id="parkBought1" style="color:#888;">-</td>
-                        <td id="parkUnbought1" style="color:#888;">-</td>
+                        <td>1期（1号地）</td>
+                        <td><span class="row-value" data-id="soldParking1" data-type="int">255<span class="row-unit">个</span></span></td>
+                        <td><span class="row-value" data-id="unsoldParking1" data-type="int">255<span class="row-unit">个</span></span></td>
+                        <td id="parkSoldInc1" style="color:#888;">-</td>
+                        <td id="parkUnsoldInc1" style="color:#888;">-</td>
                         <td id="parkIncome1" style="text-align:right;font-weight:600;color:#00d4ff;">-</td>
                     </tr>
                     <tr>
-                        <td>2号地</td>
-                        <td><span class="row-value" data-id="households2" data-type="int">213<span class="row-unit">户</span></span></td>
-                        <td><span class="row-value" data-id="buyRatio2" data-type="float">50<span class="row-unit">%</span></span></td>
-                        <td id="parkBought2" style="color:#888;">-</td>
-                        <td id="parkUnbought2" style="color:#888;">-</td>
+                        <td>2期（2号地）</td>
+                        <td><span class="row-value" data-id="soldParking2" data-type="int">130<span class="row-unit">个</span></span></td>
+                        <td><span class="row-value" data-id="unsoldParking2" data-type="int">130<span class="row-unit">个</span></span></td>
+                        <td id="parkSoldInc2" style="color:#888;">-</td>
+                        <td id="parkUnsoldInc2" style="color:#888;">-</td>
                         <td id="parkIncome2" style="text-align:right;font-weight:600;color:#00d4ff;">-</td>
                     </tr>
                     <tr>
-                        <td>3号地</td>
-                        <td><span class="row-value" data-id="households3" data-type="int">600<span class="row-unit">户</span></span></td>
-                        <td><span class="row-value" data-id="buyRatio3" data-type="float">50<span class="row-unit">%</span></span></td>
-                        <td id="parkBought3" style="color:#888;">-</td>
-                        <td id="parkUnbought3" style="color:#888;">-</td>
+                        <td>3期（3号地）</td>
+                        <td><span class="row-value" data-id="soldParking3" data-type="int">345<span class="row-unit">个</span></span></td>
+                        <td><span class="row-value" data-id="unsoldParking3" data-type="int">345<span class="row-unit">个</span></span></td>
+                        <td id="parkSoldInc3" style="color:#888;">-</td>
+                        <td id="parkUnsoldInc3" style="color:#888;">-</td>
                         <td id="parkIncome3" style="text-align:right;font-weight:600;color:#00d4ff;">-</td>
                     </tr>
-                    <tr>
-                        <td>4号地</td>
-                        <td><span class="row-value" data-id="households4" data-type="int">528<span class="row-unit">户</span></span></td>
-                        <td><span class="row-value" data-id="buyRatio4" data-type="float">50<span class="row-unit">%</span></span></td>
-                        <td id="parkBought4" style="color:#888;">-</td>
-                        <td id="parkUnbought4" style="color:#888;">-</td>
-                        <td id="parkIncome4" style="text-align:right;font-weight:600;color:#00d4ff;">-</td>
-                    </tr>
                     <tr style="background:rgba(0,212,255,0.1);font-weight:600;">
-                        <td colspan="5" style="color:#00d4ff;">车位费合计</td>
+                        <td style="color:#00d4ff;">合计</td>
+                        <td id="parkSoldTotal" style="color:#00d4ff;">-</td>
+                        <td id="parkUnsoldTotal" style="color:#00d4ff;">-</td>
+                        <td colspan="2" style="color:#00d4ff;">车位费合计</td>
                         <td id="parkIncomeTotal" style="text-align:right;color:#00d4ff;font-size:1.1em;">-</td>
                     </tr>
                 </tbody>
             </table></div>
             <div style="margin-top:15px;display:flex;align-items:center;flex-wrap:wrap;gap:16px;">
-                <span><span class="row-label" style="margin-right:8px;">已购车位管理费</span><span class="row-value" data-id="parkingMgmtFee" data-type="int">80<span class="row-unit">元/月</span></span></span>
-                <span><span class="row-label" style="margin-right:8px;">未购车位清洁照明费</span><span class="row-value" data-id="parkingCleanFee" data-type="int">50<span class="row-unit">元/月</span></span></span>
+                <span><span class="row-label" style="margin-right:8px;">已售车位管理费</span><span class="row-value" data-id="parkingMgmtFee" data-type="int">80<span class="row-unit">元/月</span></span></span>
+                <span><span class="row-label" style="margin-right:8px;">未售车位清洁照明费</span><span class="row-value" data-id="parkingCleanFee" data-type="int">50<span class="row-unit">元/月</span></span></span>
             </div>
         </div>
 
@@ -475,9 +471,9 @@
                     </tr>
                     <tr>
                         <td>管家</td>
-                        <td><span class="row-value" data-id="butlerStaff" data-type="int">4<span class="row-unit">人</span></span></td>
+                        <td><span class="row-value" data-id="butlerStaff" data-type="int">3<span class="row-unit">人</span></span></td>
                         <td><span class="row-value" data-id="butlerSalary" data-type="int">5,200<span class="row-unit">元/月</span></span></td>
-                        <td style="color:#888;">4个地块各1人</td>
+                        <td style="color:#888;">1-3期各1人</td>
                         <td id="costButler" style="text-align:right;font-weight:600;color:#ff8800;">-</td>
                     </tr>
                     <tr style="background:rgba(0,212,255,0.1);font-weight:600;">
@@ -507,9 +503,9 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td>绿化公摊</td>
-                        <td><span class="row-value" data-id="greenAreaUnitCost" data-type="float">5.26<span class="row-unit">元/㎡</span></span></td>
-                        <td style="color:#888;">绿化公摊面积 × 单价 ≈ 25.6W/年</td>
+                        <td>绿化公摊（养护）</td>
+                        <td><span class="row-value" data-id="greenMaintenance" data-type="int">256,000<span class="row-unit">元/年</span></span></td>
+                        <td style="color:#888;">绿化养护年度总成本（约25.6W）</td>
                         <td id="costGreenArea" style="text-align:right;font-weight:600;color:#ff8800;">-</td>
                     </tr>
                     <tr>
@@ -571,19 +567,19 @@
                     <tr>
                         <td>电梯维修</td>
                         <td><span class="row-value" data-id="elevatorMaintenancePerUnit" data-type="int">800<span class="row-unit">元/台/年</span></span></td>
-                        <td style="color:#888;">118台 × 800元</td>
+                        <td style="color:#888;">电梯数 × 800元（1-3期84台）</td>
                         <td id="costElevatorMaintenance" style="text-align:right;font-weight:600;color:#ff8800;">-</td>
                     </tr>
                     <tr>
                         <td>消防维保</td>
                         <td><span class="row-value" data-id="fireMaintenancePerArea" data-type="float">0.20<span class="row-unit">元/㎡/年</span></span></td>
-                        <td style="color:#888;">28.9万㎡ × 0.2元</td>
+                        <td style="color:#888;">建面 × 0.2元（随面积自动计算）</td>
                         <td id="costFireMaintenance" style="text-align:right;font-weight:600;color:#ff8800;">-</td>
                     </tr>
                     <tr>
                         <td>消防维修</td>
                         <td><span class="row-value" data-id="fireRepairPerArea" data-type="float">0.014<span class="row-unit">元/㎡/年</span></span></td>
-                        <td style="color:#888;">28.9万㎡ × 0.014元 ≈ 0.4W</td>
+                        <td style="color:#888;">建面 × 0.014元（随面积自动计算）</td>
                         <td id="costFireRepair" style="text-align:right;font-weight:600;color:#ff8800;">-</td>
                     </tr>
                     <tr>
@@ -835,24 +831,22 @@
 
     <script>
         var params = {
-            households: 1784,
-            totalArea: 189396,
-            elevatorCount: 118,
+            households: 1256,
+            totalArea: 137652,
+            elevatorCount: 84,
             occupancyRate: 50,
 
             occupiedFee: 2.9,
             vacantFee: 2.5,
             paymentRate: 80,
 
-            // 车位费：按地块，购买车位业主交管理费(80)，未购业主交清洁照明费(50)
-            households1: 443,
-            households2: 213,
-            households3: 600,
-            households4: 528,
-            buyRatio1: 50,
-            buyRatio2: 50,
-            buyRatio3: 50,
-            buyRatio4: 50,
+            // 车位费：按期填入已售/未售车位数，已售交管理费(80)，未售交清洁照明费(50)
+            soldParking1: 255,
+            soldParking2: 130,
+            soldParking3: 345,
+            unsoldParking1: 255,
+            unsoldParking2: 130,
+            unsoldParking3: 345,
             parkingMgmtFee: 80,
             parkingCleanFee: 50,
 
@@ -871,11 +865,11 @@
             maintenanceSalary: 6000,
             managerStaff: 1,
             managerSalary: 13500,
-            butlerStaff: 4,
+            butlerStaff: 3,
             butlerSalary: 5200,
             socialFactor: 1.30,
 
-            greenAreaUnitCost: 5.26,
+            greenMaintenance: 256000,
             greenTreeReplacement: 60000,
             greenMaterial: 3000,
             activityCost: 50000,
@@ -970,18 +964,20 @@
             var vacantFeeCurrent = vacantFeeIncome * (p.paymentRate / 100);
             var propertyIncomeCurrent = occupiedFeeCurrent + vacantFeeCurrent;
 
-            // 车位费：按地块计算（已购业主交管理费，未购业主交清洁照明费）
-            var households = p.households1 + p.households2 + p.households3 + p.households4;
+            // 车位费：按期计算（已售车位交管理费，未售车位交清洁照明费）
             var parkingIncome = 0;
+            var soldTotal = 0, unsoldTotal = 0;
             var plotParking = [];
-            for (var i = 1; i <= 4; i++) {
-                var h = p['households' + i] || 0;
-                var ratio = (p['buyRatio' + i] || 0) / 100;
-                var bought = h * ratio;
-                var unbought = h - bought;
-                var inc = (bought * p.parkingMgmtFee + unbought * p.parkingCleanFee) * 12;
+            for (var i = 1; i <= 3; i++) {
+                var sold = p['soldParking' + i] || 0;
+                var unsold = p['unsoldParking' + i] || 0;
+                var soldInc = sold * p.parkingMgmtFee * 12;
+                var unsoldInc = unsold * p.parkingCleanFee * 12;
+                var inc = soldInc + unsoldInc;
                 parkingIncome += inc;
-                plotParking.push({ bought: bought, unbought: unbought, inc: inc });
+                soldTotal += sold;
+                unsoldTotal += unsold;
+                plotParking.push({ sold: sold, unsold: unsold, soldInc: soldInc, unsoldInc: unsoldInc, inc: inc });
             }
 
             var advertisingIncome = p.advertisingIncome;
@@ -1003,8 +999,7 @@
 
             var laborCost = outsourceLaborCost + inhouseLaborCost;
 
-            var greenPublicArea = 256000 / p.greenAreaUnitCost;
-            var greenAreaCost = p.greenAreaUnitCost * greenPublicArea;
+            var greenAreaCost = p.greenMaintenance;
             var greenServiceCost = greenAreaCost + p.greenTreeReplacement + p.greenMaterial
                                    + p.activityCost + p.pestControl + p.smokeCleaning + p.garbageRemoval;
 
@@ -1028,12 +1023,13 @@
             setText('incomeVacantFee', formatCurrency(vacantFeeCurrent));
             setText('incomePaymentRate', p.paymentRate.toFixed(0) + '%');
             setText('incomeParkingFee', formatCurrency(parkingIncome));
-            setText('households', formatWithSeparator(households));
-            for (var j = 1; j <= 4; j++) {
-                setText('parkBought' + j, plotParking[j - 1].bought.toFixed(0) + '户');
-                setText('parkUnbought' + j, plotParking[j - 1].unbought.toFixed(0) + '户');
+            for (var j = 1; j <= 3; j++) {
+                setText('parkSoldInc' + j, formatCurrency(plotParking[j - 1].soldInc));
+                setText('parkUnsoldInc' + j, formatCurrency(plotParking[j - 1].unsoldInc));
                 setText('parkIncome' + j, formatCurrency(plotParking[j - 1].inc));
             }
+            setText('parkSoldTotal', soldTotal + '个');
+            setText('parkUnsoldTotal', unsoldTotal + '个');
             setText('parkIncomeTotal', formatCurrency(parkingIncome));
             setText('incomeAdvertising', formatCurrency(advertisingIncome));
             setText('incomeLocker', formatCurrency(lockerIncome));
